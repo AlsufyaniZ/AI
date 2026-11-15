@@ -35,6 +35,10 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15p
 .app{--accent:var(--ad);--accent-soft:var(--ad-soft);max-width:1240px;margin-inline:auto}
 .app[data-tab="asthma"]{--accent:var(--as);--accent-soft:var(--as-soft)}
 .app[data-tab="food"]{--accent:var(--fd);--accent-soft:var(--fd-soft)}
+/* the bottom bar and toast sit outside .app, so they need the accent too */
+body{--accent:var(--ad);--accent-soft:var(--ad-soft)}
+body[data-tab="asthma"]{--accent:var(--as);--accent-soft:var(--as-soft)}
+body[data-tab="food"]{--accent:var(--fd);--accent-soft:var(--fd-soft)}
 button,input,textarea,select{font-family:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
@@ -48,16 +52,11 @@ button,input,textarea,select{font-family:inherit}
 .mini{font-size:12.5px;padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:var(--field);color:var(--ink);cursor:pointer}
 .mini:hover{border-color:var(--accent)}
 .mini.warn{border-color:var(--accent);color:var(--accent);font-weight:600}
-.nav{display:flex;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:thin}
-.nav button{flex:none;font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;white-space:nowrap}
-.nav .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--line);margin-right:6px}
-.nav .on .dot{background:var(--accent)}
-.nav .sk{opacity:.55;text-decoration:line-through}
 .tip{margin:10px 0 0;color:var(--muted);font-size:13px}
 
 .layout{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);padding-top:14px}
 .forms{min-width:0}
-.sec{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:12px;scroll-margin-top:calc(var(--hh,120px) + env(safe-area-inset-top,0px) + 8px)}
+.sec{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:8px;scroll-margin-top:calc(var(--hh,120px) + env(safe-area-inset-top,0px) + 8px)}
 .sec-h{display:flex;align-items:center;gap:8px;padding:2px 12px 2px 4px}
 .sec-t{flex:1;min-width:0;display:flex;align-items:baseline;gap:10px;background:none;border:0;padding:12px 8px;text-align:left;color:inherit;cursor:pointer}
 .sec-t::before{content:"";flex:none;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-2px)}
@@ -89,7 +88,7 @@ select{font-size:16px;padding:6px 4px;border:1px solid var(--line);border-radius
 .trows{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:6px 12px}
 .trow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 5px 4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
 .trow.y{border-color:var(--accent);background:var(--accent-soft)}
-.tl{min-width:0;font-size:14px}
+.tl{min-width:0;font-size:14px;flex:1;cursor:pointer;padding:4px 0}
 .pm{display:flex;gap:4px;flex:none}
 .tb{font-size:13px;font-weight:600;padding:6px 10px;min-width:44px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
 .tb.on.yes{background:var(--accent);border-color:var(--accent);color:var(--on)}
@@ -106,13 +105,57 @@ select{font-size:16px;padding:6px 4px;border:1px solid var(--line);border-radius
 .info{margin-top:12px;padding:8px 10px;border-radius:8px;background:var(--accent-soft);font-size:13.5px}
 .info div+div{margin-top:3px}
 .info .warnline{color:var(--crit);font-weight:600}
+.sec:not(.closed):not(.skipped){border-color:var(--accent)}
+.sec-meta.has{color:var(--accent);font-weight:600}
+.next{display:block;margin:14px 0 0 auto;font-size:14px;font-weight:600;padding:9px 14px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;max-width:100%;text-align:right}
+.next:hover{background:var(--accent-soft)}
+.more{font-size:13px;padding:6px 11px;min-height:34px;border:1px dashed var(--muted);border-radius:999px;background:transparent;color:var(--muted);cursor:pointer}
+.more.row{border-radius:8px;justify-self:start}
+.brk{flex-basis:100%;grid-column:1/-1;height:0;border-top:1px dashed var(--line);margin:2px 0}
+.more:hover{border-color:var(--accent);color:var(--accent)}
+.rt{display:flex;gap:8px;align-items:center}
+.modes{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.mode{padding:6px 12px;font-size:13px;font-weight:600;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.mode[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.algs{margin:14px 0;padding:12px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--accent-soft)}
+.alg-h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:10px}
+.alg-t{font-weight:600;font-size:16px}
+.alg-s{font-size:13px;color:var(--muted)}
+.alg-bar{display:flex;flex-wrap:wrap;gap:6px}
+.alg-pill,.alg-add{font-size:14px;font-weight:600;padding:8px 13px;min-height:38px;border-radius:8px;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.alg-pill{border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.alg-pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.alg-add{border:1px dashed var(--accent);background:transparent;color:var(--accent)}
+.alg-empty{margin-top:10px;font-size:14px;color:var(--muted)}
+.alg-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 8px}
+.alg-top b{font-size:15px;min-width:0;overflow-wrap:anywhere}
+.alg-body .sec:last-child{margin-bottom:0}
+.n-g{margin:20px 0 -6px;padding:6px 10px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-size:14.5px}
 
 .note{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-width:0}
 .note-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
 .note-h b{font-size:14px}
 .btn{font-size:14px;font-weight:600;padding:9px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--on);cursor:pointer}
 .btn.ghost{background:transparent;color:var(--accent)}
-#note{flex:1;min-height:260px;border:0;border-radius:0;font-family:var(--mono);font-size:13px;line-height:1.5;padding:12px;background:var(--field)}
+#note{flex:1;min-height:260px;overflow:auto;-webkit-overflow-scrolling:touch;font-size:14px;line-height:1.55;padding:14px 16px 18px;background:var(--field);overflow-wrap:anywhere}
+#note:focus-visible{outline-offset:-2px}
+#note[data-empty="1"]::after{content:"Your note builds here as you answer. Blank items are left out.";display:block;margin-top:14px;padding:12px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font-size:13.5px}
+#note ul{margin:2px 0 6px;padding-left:20px}
+#note li{margin:2px 0}
+.n-title{font-size:16px;font-weight:600;line-height:1.3}
+.n-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.n-pt{margin-top:10px}
+.n-p{margin:4px 0}
+.n-h{margin:18px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line);color:var(--accent);font-size:14.5px}
+.n-kv,.n-l,.n-yn,.n-txt{margin:4px 0}
+#note b{font-weight:600}
+.n-yn{padding-left:2px}
+.tag{display:inline-block;min-width:38px;text-align:center;font-size:11.5px;line-height:1.5;padding:0 8px;margin-right:7px;border-radius:999px}
+.tag.yes{background:var(--accent-soft);color:var(--accent)}
+.tag.no{background:var(--bg);color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.tag .c{font-size:0}
+.n-calc{margin:8px 0;padding:7px 10px;border-radius:8px;background:var(--accent-soft);font-size:13.5px}
+.n-warn{margin:8px 0;padding:8px 10px;border-left:3px solid var(--crit);border-radius:4px;color:var(--crit);font-weight:600;font-size:13.5px}
 .note-f{padding:8px 12px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line)}
 .bar .btn{flex:1}
@@ -133,6 +176,7 @@ select{font-size:16px;padding:6px 4px;border:1px solid var(--line);border-radius
 }
 @media (max-width:560px){
   .brand small{display:none}
+  .rt{width:100%;justify-content:space-between}
   .tabs{width:100%}
   .tab{flex:1;padding:9px 4px;font-size:13px}
 }
@@ -149,11 +193,16 @@ select{font-size:16px;padding:6px 4px;border:1px solid var(--line);border-radius
         <button class="tab" role="tab" id="tab-asthma" aria-selected="false" type="button">Asthma</button>
         <button class="tab" role="tab" id="tab-food" aria-selected="false" type="button">Food / drug allergy</button>
       </div>
-      <button class="mini" id="reset" type="button">New patient</button>
+      <div class="rt">
+        <div class="modes" role="group" aria-label="Level of detail">
+          <button class="mode" id="mode-brief" type="button" aria-pressed="true" title="Only the essential questions">Brief</button>
+          <button class="mode" id="mode-full" type="button" aria-pressed="false" title="Every question">Full</button>
+        </div>
+        <button class="mini" id="reset" type="button">New patient</button>
+      </div>
     </div>
-    <div id="navs"></div>
-    <p class="tip">Tap Yes / No or a chip. Anything left blank stays out of the note. Enter the age first: scores add up as you answer and show only for the ages they are validated in. Skip drops a whole section. Nothing is saved or sent; avoid typing names or ID numbers.</p>
   </header>
+  <p class="tip" id="tip"></p>
 
   <div class="layout">
     <main class="forms" id="forms"></main>
@@ -165,12 +214,12 @@ select{font-size:16px;padding:6px 4px;border:1px solid var(--line);border-radius
           <button class="mini close" id="close" type="button">Close</button>
         </span>
       </div>
-      <textarea id="note" spellcheck="false" aria-label="Generated progress note"></textarea>
-      <div class="note-f">Updates as you tap. Typing in this box is replaced when you change the form.</div>
+      <div id="note" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" aria-label="Generated progress note"></div>
+      <div class="note-f">Updates as you tap. You can edit here before copying; changing the form replaces your edits.</div>
     </aside>
   </div>
 
-  <p class="foot">Built from the AAAAI/ACAAI atopic dermatitis practice parameter, AAD atopic dermatitis guidelines, GINA, NAEPP EPR-3 and its 2020 update, the EAACI food allergy and anaphylaxis guidelines, the NIAID/FAAN anaphylaxis criteria, and the EAACI/AAAAI drug allergy practice parameters. Scores appear only for the ages they are validated in: POEM and EASI (children), itch NRS (8 years and over), C-ACT (4-11 years), ACT (12 years and over), plus the GINA symptom questions. Penicillin history uses a guideline-based low-risk screen, not an adult score. Item wording is shortened; use the licensed questionnaires where required. Prompts support documentation and do not replace clinical judgment or local protocols.</p>
+  <p class="foot">Built from the AAAAI/ACAAI atopic dermatitis practice parameter, AAD atopic dermatitis guidelines, GINA, NAEPP EPR-3 and its 2020 update, the EAACI food allergy and anaphylaxis guidelines, the NIAID/FAAN anaphylaxis criteria, and the EAACI/AAAAI drug allergy practice parameters. Anything left blank stays out of the note, and nothing is saved or sent. Scores appear only for the ages they are validated in: POEM and EASI (children), itch NRS (8 years and over), C-ACT (4-11 years), ACT (12 years and over), plus the GINA symptom questions. Penicillin history uses a guideline-based low-risk screen, not an adult score. Item wording is shortened; use the licensed questionnaires where required. Prompts support documentation and do not replace clinical judgment or local protocols.</p>
 </div>
 
 <div class="bar" id="bar">
@@ -327,7 +376,7 @@ function anaLines(get){
 }
 var CUT=['Blistering / mucosal erosions / skin pain','Fever, facial edema, lymphadenopathy or organ involvement (DRESS features)'];
 function cutLines(get){
-  return anyPos(get,'nonige',CUT)?['WARNING: features of a severe cutaneous adverse reaction (SJS/TEN/DRESS). Avoid re-exposure, no skin test or challenge, urgent specialist review.']:[];
+  return anyPos(get,'nonigd',CUT)?['WARNING: features of a severe cutaneous adverse reaction (SJS/TEN/DRESS). Avoid re-exposure, no skin test or challenge, urgent specialist review.']:[];
 }
 var R1='Benign non-urticarial rash only',R2='Immediate features (hives, angioedema, wheeze, low blood pressure)',R3='Severe features (blistering, mucosal lesions, fever, organ involvement)',R4='Serum-sickness-like illness';
 function penInterp(get){
@@ -336,12 +385,12 @@ function penInterp(get){
   if(m[R1]===1&&m[R2]===-1&&m[R3]===-1&&m[R4]===-1) return 'Interpretation: low-risk history (benign rash only); candidate for a supervised direct oral amoxicillin challenge per drug allergy practice parameters';
   return null;
 }
-var isFood=function(get){var a=(get('atype')||[])[0];return !a||a==='Food'||a==='Both';};
-var isDrug=function(get){var a=(get('atype')||[])[0];return !a||a==='Medication'||a==='Both';};
-var isPen=function(get){return (get('drugs')||[]).indexOf('Penicillin / amoxicillin')>-1;};
+var isFood=function(get){return get('kind')==='Food';};
+var isDrug=function(get){return get('kind')==='Medication';};
+var isPen=function(get){return isDrug(get)&&(get('drugs')||[]).indexOf('Penicillin / amoxicillin')>-1;};
 
 var CFG={
-ad:{key:'ad',title:'PEDIATRIC ALLERGY/IMMUNOLOGY CLINIC - ATOPIC DERMATITIS',sections:[
+ad:{key:'ad',name:'Atopic dermatitis',sections:[
  {id:'visit',title:'Visit and reason',items:[
   C('vtype','Visit type',['New patient','Follow-up'],{single:1}),
   AGE,
@@ -353,7 +402,6 @@ ad:{key:'ad',title:'PEDIATRIC ALLERGY/IMMUNOLOGY CLINIC - ATOPIC DERMATITIS',sec
  {id:'hpi',title:'Onset, course and burden',items:[
   C('onset','Age at onset',['Under 6 months','6 months to 2 years','2 to 5 years','6 to 11 years','12 years or older'],{single:1}),
   C('course','Pattern',['Persistent','Relapsing-remitting','Seasonal flares','Currently in remission'],{single:1}),
-  C('sites','Current sites',SITES),
   T('flares','Flares: frequency / duration / last flare',{full:1}),
   N('itch','Itch NRS (0-10)',{suf:'/10',band:nrsBand,show:showNRS}),
   POEM,
@@ -364,8 +412,7 @@ ad:{key:'ad',title:'PEDIATRIC ALLERGY/IMMUNOLOGY CLINIC - ATOPIC DERMATITIS',sec
   return a<96?'Itch NRS is hidden under 8 years (self-report is not validated); POEM is parent-reported.':'';
  }},
  {id:'trig',title:'Triggers',items:[
-  Y('trig','Triggers',['Heat / sweating','Dry or cold air','Soaps / detergents','Wool / synthetic fabric','Fragrances / skin products','Saliva / drooling','Swimming / chlorine','Infections','Stress','Dust mite / bedding','Pollen / season','Animals','Foods (suspected)']),
-  T('foodtrig','Suspected foods and timing after eating',{full:1})
+  Y('trig','Triggers',['Heat / sweating','Dry or cold air','Soaps / detergents','Wool / synthetic fabric','Fragrances / skin products','Saliva / drooling','Swimming / chlorine','Infections','Stress','Dust mite / bedding','Pollen / season','Animals','Foods (suspected)'])
  ]},
  {id:'rx',title:'Skin care and treatment',items:[
   T('bath','Bathing: frequency / duration / water temperature / cleanser',{full:1}),
@@ -373,7 +420,7 @@ ad:{key:'ad',title:'PEDIATRIC ALLERGY/IMMUNOLOGY CLINIC - ATOPIC DERMATITIS',sec
   T('emolx','Emollient type and amount'),
   C('tcs','Topical corticosteroid',['Not used','Low potency','Medium potency','High potency','Very high potency']),
   T('tcsx','TCS: name / sites / frequency / last use'),
-  C('topo','Other topical measures',['Calcineurin inhibitor','Crisaborole (PDE4)','Ruxolitinib cream (JAK)','Topical antibiotic','Bleach baths','Wet wraps']),
+  C('topo','Other topical measures',['Topical calcineurin inhibitor','Crisaborole (PDE4)','Ruxolitinib cream (JAK)','Topical antibiotic','Bleach baths','Wet wraps']),
   C('sys','Systemic or other therapy (current or past)',['Oral antihistamine','Oral corticosteroid','Cyclosporine','Methotrexate','Azathioprine / MMF','Dupilumab','Tralokinumab / lebrikizumab','Oral JAK inhibitor','Phototherapy','Antibiotic courses']),
   T('sysx','Details: dates, response, courses in last 12 months',{full:1}),
   C('adh','Adherence',['Good','Partial','Poor'],{single:1}),
@@ -385,7 +432,7 @@ ad:{key:'ad',title:'PEDIATRIC ALLERGY/IMMUNOLOGY CLINIC - ATOPIC DERMATITIS',sec
   Y('diet','Diet and growth',['Foods avoided without testing','Early allergen introduction (peanut/egg) done','Growth or feeding concerns'])
  ]},
  {id:'inf',title:'Skin infections',items:[
-  Y('inf','Infection history',['Recurrent impetigo / staph infections','Eczema herpeticum (painful punched-out vesicles)','Molluscum','Warts','Fungal infection','Signs of infection this flare'])
+  Y('inf','Infection history',['Recurrent impetigo / staph infections','Eczema herpeticum (painful punched-out vesicles)','Molluscum','Signs of infection this flare'])
  ]},
  {id:'flags',title:'Red flags: other diagnosis or immune deficiency',items:[
   Y('flags','Red flags',['Onset under 3 months, severe and refractory','Failure to thrive','2 or more deep-seated infections or pneumonias','Recurrent otitis / sinusitis (4 or more per year)','Chronic diarrhea','Easy bruising / petechiae / low platelets','Sparse brittle hair or ichthyosis','Retained primary teeth, fractures, cold abscesses','Family history of immunodeficiency or early deaths','Poor response to optimized therapy'])
@@ -425,7 +472,7 @@ ad:{key:'ad',title:'PEDIATRIC ALLERGY/IMMUNOLOGY CLINIC - ATOPIC DERMATITIS',sec
  ]}
 ]},
 
-asthma:{key:'asthma',title:'PEDIATRIC ALLERGY/IMMUNOLOGY CLINIC - BRONCHIAL ASTHMA',sections:[
+asthma:{key:'asthma',name:'Bronchial asthma',sections:[
  {id:'visit',title:'Visit and reason',items:[
   C('vtype','Visit type',['New patient','Follow-up'],{single:1}),
   AGE,
@@ -450,14 +497,13 @@ asthma:{key:'asthma',title:'PEDIATRIC ALLERGY/IMMUNOLOGY CLINIC - BRONCHIAL ASTH
  }},
  {id:'sx',title:'Symptoms and pattern',items:[
   Y('sx','Symptoms',['Cough','Wheeze','Shortness of breath','Chest tightness','Cough / wheeze with exercise','Cough / wheeze with laughing or crying','Symptoms between viral illnesses','Night cough','Stops activity earlier than peers']),
-  C('pat','Pattern',['Intermittent','Persistent','Seasonal','Perennial','Viral-triggered','Exercise-induced']),
-  T('onset','Onset: age of first wheeze / cough',{full:1})
+  C('pat','Pattern',['Intermittent','Persistent','Seasonal','Perennial','Viral-triggered','Exercise-induced'])
  ]},
  {id:'exac',title:'Exacerbations in the last 12 months',items:[
   N('ocs','Oral steroid courses',{suf:''}),
   N('ed','ED visits',{suf:''}),
   N('adm','Hospital admissions',{suf:''}),
-  Y('exr','History',['ICU admission or ventilation ever','1 or more severe exacerbations in last 12 months','Last exacerbation within 3 months','Rapid-onset severe attacks']),
+  Y('exr','History',['ICU admission or ventilation ever','Rapid-onset severe attacks']),
   T('last','Last exacerbation: date / trigger / treatment',{full:1})
  ]},
  {id:'trig',title:'Triggers',items:[
@@ -486,7 +532,6 @@ asthma:{key:'asthma',title:'PEDIATRIC ALLERGY/IMMUNOLOGY CLINIC - BRONCHIAL ASTH
   Y('soc','Prevention and access',['Influenza vaccine this season','Other immunizations up to date','Inhaler and action plan at school','Cost or access problems with medicines'])
  ]},
  {id:'exam',title:'Examination and tests',items:[
-  T('vitals','SpO2 / RR / HR'),
   T('growth','Weight / height (percentiles)'),
   T('spiro','Spirometry: FEV1 % predicted / FEV1:FVC / bronchodilator response',{full:1}),
   N('feno','FeNO',{suf:' ppb'}),
@@ -518,68 +563,75 @@ asthma:{key:'asthma',title:'PEDIATRIC ALLERGY/IMMUNOLOGY CLINIC - BRONCHIAL ASTH
  ]}
 ]},
 
-food:{key:'food',title:'PEDIATRIC ALLERGY/IMMUNOLOGY CLINIC - FOOD / MEDICATION ALLERGY (SUSPECTED IgE-MEDIATED)',sections:[
+food:{key:'food',name:'Food / medication allergy',sections:[
  {id:'visit',title:'Visit and referral',items:[
   C('vtype','Visit type',['New patient','Follow-up'],{single:1}),
   AGE,
   C('sex','Sex',['Male','Female'],{single:1}),
   C('who','History from',['Mother','Father','Both parents','Other caregiver','Patient']),
-  C('atype','Suspected allergen type',['Food','Medication','Both'],{single:1}),
   T('cc','Referral source and question',{full:1,ph:'e.g. Referred by ED after hives and vomiting after egg; asking for confirmation and safe introduction'})
  ]},
- {id:'index',title:'Index reaction',items:[
-  T('culprit','Suspected food or drug',{full:1}),
-  C('foods','Food',['Cow milk','Egg','Peanut','Tree nuts','Sesame','Wheat','Soy','Fish','Shellfish','Fruit / vegetable','Legume (lentil, chickpea)','Other'],{show:isFood}),
-  C('drugs','Drug class',['Penicillin / amoxicillin','Other beta-lactam / cephalosporin','Macrolide','Sulfonamide','NSAID / aspirin','Paracetamol','Anticonvulsant','Contrast media','Anesthetic / muscle relaxant','Vaccine','Other'],{show:isDrug}),
+
+ /* ---- sections marked per:1 repeat for every food or medication the user adds ---- */
+ {id:'exp',per:1,title:'Exposure and timing',items:[
+  C('foods','Food',['Cow milk','Egg','Peanut','Tree nuts','Sesame','Wheat','Soy','Fish','Shellfish','Fruit / vegetable','Legume (lentil, chickpea)','Other'],{single:1,show:isFood}),
+  C('drugs','Drug class',['Penicillin / amoxicillin','Other beta-lactam / cephalosporin','Macrolide','Sulfonamide','NSAID / aspirin','Paracetamol','Anticonvulsant','Contrast media','Anesthetic / muscle relaxant','Vaccine','Other'],{single:1,show:isDrug}),
+  T('culprit','Exact food or drug name',{full:1,ph:'e.g. cashew, amoxicillin-clavulanate'}),
   T('when','Date / age at reaction'),
   N('nrx','Number of reactions',{suf:''}),
   C('route','Route',['Ingested','Skin contact','Inhaled','Injected','Topical']),
   C('form','Form of food',['Raw / fresh','Cooked','Baked in a cake or biscuit','Processed product'],{show:isFood}),
   T('dosefood','Amount eaten',{full:1,show:isFood}),
-  T('dosedrug','Drug dose and day of therapy',{full:1,show:isDrug}),
+  T('dname','Dose, route and day of therapy when it happened',{full:1,show:isDrug}),
+  T('dind','Indication and illness at the time',{show:isDrug}),
+  T('dcon','Other drugs taken at the time',{show:isDrug}),
   C('onset','Time from exposure to first symptoms',ONSET,{single:1}),
   T('course','Course: progression, duration, how it resolved',{full:1}),
-  C('repro','Reproducibility',['Single episode','Repeated, same pattern','Inconsistent']),
-  Y('cof','Cofactors',['Exercise','NSAID use','Concurrent infection / fever','Menses','Fasting / stress','Alcohol (adolescent)']),
-  Y('prior','Exposure history',['Tolerated before the reaction','Tolerated since the reaction','Eats related foods or class without reaction','Concurrent viral illness'])
+  C('repro','Reproducibility',['Single episode','Repeated, same pattern','Inconsistent'],{single:1}),
+  Y('prior','Exposure history',['Tolerated before the reaction','Tolerated since the reaction','Related foods or drugs of the same class tolerated']),
+  Y('cof','Cofactors',['Exercise','NSAID use','Concurrent infection / fever','Menses','Fasting / stress','Alcohol (adolescent)'])
  ],calc:function(get){return onsetLines(get);}},
- {id:'sx',title:'Reaction symptoms',items:[
+ {id:'sx',per:1,title:'Reaction symptoms',items:[
   Y('skin','Skin and mucosal',['Hives (urticaria)','Angioedema (lips, face, eyes)','Generalized flushing','Itch only','Oral itch / tingling only','Eczema flare']),
   Y('resp','Respiratory',['Wheeze','Stridor / hoarse voice / throat tightness','Shortness of breath','Cough','Hypoxia / cyanosis','Sneezing / rhinorrhea / eye symptoms']),
   Y('cv','Cardiovascular and neurologic',['Hypotension / collapse','Syncope / dizziness','Pallor or floppiness (infant)','Tachycardia','Altered consciousness / sense of doom']),
   Y('gi','Gastrointestinal',['Repetitive vomiting','Severe abdominal pain / cramps','Diarrhea','Single vomit only'])
  ],calc:function(get){return anaLines(get);}},
- {id:'tx',title:'Treatment and outcome',items:[
+ {id:'tx',per:1,title:'Treatment and outcome',items:[
   Y('tx','Treatment received',['Oral antihistamine','Epinephrine IM','Nebulized bronchodilator','Systemic corticosteroid','IV fluids','ED visit','Hospital admission','ICU admission','Biphasic / recurrent symptoms']),
   T('txd','Details: who treated, doses, response',{full:1})
  ]},
- {id:'nonige',title:'Non-IgE features and severe-reaction flags',items:[
-  Y('nonige','Features',['Repetitive vomiting 1-4 h after food with lethargy or pallor (FPIES)','Delayed symptoms over 6 h','Blood or mucus in stool (FPIAP)','Dysphagia, food impaction or chronic reflux (EoE)','Oral itch only with raw fruit or vegetables (pollen-food syndrome)','Symptoms with skin contact only','Blistering / mucosal erosions / skin pain','Fever, facial edema, lymphadenopathy or organ involvement (DRESS features)','Serum-sickness-like (joint pain, rash, fever 1-3 weeks later)','Benign delayed rash during a viral illness or antibiotic course'])
+ {id:'nonige',per:1,title:'Non-IgE features and severe-reaction flags',items:[
+  Y('nonige','Non-IgE food features',['Repetitive vomiting 1-4 h after food with lethargy or pallor (FPIES)','Delayed symptoms over 6 h','Blood or mucus in stool (FPIAP)','Dysphagia, food impaction or chronic reflux (EoE)','Oral itch only with raw fruit or vegetables (pollen-food syndrome)','Symptoms with skin contact only'],{show:isFood}),
+  Y('nonigd','Delayed or severe drug reaction features',['Blistering / mucosal erosions / skin pain','Fever, facial edema, lymphadenopathy or organ involvement (DRESS features)','Serum-sickness-like (joint pain, rash, fever 1-3 weeks later)','Delayed symptoms over 6 h','Benign delayed rash during a viral illness or antibiotic course'],{show:isDrug})
  ],calc:function(get){return cutLines(get);}},
- {id:'risk',title:'Atopic background and family',items:[
-  Y('co','Comorbidities and risk',['Asthma','Atopic dermatitis','Allergic rhinitis','Other food allergies','Eosinophilic esophagitis','Prior anaphylaxis','Known mast cell disorder / raised tryptase','Beta-blocker or ACE-inhibitor use']),
-  C('famhx','Family history',FAMHX),
-  T('growth','Growth and diet: foods tolerated, feeding concerns',{full:1})
- ]},
- {id:'fooddet',title:'Food details',show:isFood,items:[
+ {id:'fdet',per:1,title:'Food details',show:isFood,items:[
   Y('fdet','Early feeding and exposure',['Exclusive breastfeeding','Early allergen introduction (peanut / egg) done','Infant eczema before introduction','Baked milk or egg tolerated','Reaction at first known exposure','Reaction through breast milk or skin contact']),
-  T('frecent','Foods currently avoided and accidental exposures since',{full:1})
+  T('frecent','Current avoidance and accidental exposures since',{full:1})
  ]},
- {id:'drugdet',title:'Drug details',show:isDrug,items:[
-  T('dname','Drug, dose, route and duration before the reaction',{full:1}),
-  T('dind','Indication and illness at the time'),
-  T('dtol','Same or related drugs tolerated since'),
-  T('dcon','Other drugs taken at the time'),
+ {id:'ddet',per:1,title:'Drug details',show:isDrug,items:[
   Y('penscr','Penicillin history: low-risk screen',[R1,R2,R3,R4],{qa:1,interp:penInterp,show:isPen}),
+  T('dtol','Same or related drugs tolerated since',{full:1}),
   Y('dlab','Label status',['Allergy label recorded in chart','Avoids the class now','Alternative antibiotic needed'])
  ]},
- {id:'tests',title:'Testing',items:[
-  T('spt','Skin prick test: allergens tested and wheal sizes (with controls)',{full:1}),
-  N('sptmm','Largest SPT wheal',{suf:' mm',band:function(v){return v>=3?'positive (3 mm or more over negative control)':'below 3 mm';}}),
-  N('sige','Specific IgE of the main allergen',{suf:' kUA/L',band:function(v){return v>=0.35?'sensitized (0.35 or above); not proof of clinical allergy':'below 0.35';}}),
+ {id:'tests',per:1,title:'Testing',items:[
+  N('sptmm','Skin prick wheal',{suf:' mm',band:function(v){return v>=3?'positive (3 mm or more over negative control)':'below 3 mm';}}),
+  N('sige','Specific IgE',{suf:' kUA/L',band:function(v){return v>=0.35?'sensitized (0.35 or above); not proof of clinical allergy':'below 0.35';}}),
+  C('ofc','Challenge status',['Not done','Planned, supervised','Done: tolerated','Done: reacted','Not needed (clear recent reaction with positive IgE)'],{single:1}),
+  T('spt','Skin test details: extracts, controls, intradermal',{full:1}),
   T('comp','Component IgE / tryptase / other results',{full:1}),
-  C('ofc','Challenge status',['Not done','Planned, supervised','Done: tolerated','Done: reacted','Not needed (clear recent reaction with positive IgE)']),
   T('testx','Test dates and interpretation',{full:1})
+ ]},
+ {id:'imp',per:1,title:'Impression for this allergen',items:[
+  C('dxf','Impression',['IgE-mediated food allergy, likely','IgE-mediated food allergy, confirmed (reaction plus sensitization)','Sensitization without clinical allergy, likely tolerant','Non-IgE food allergy (FPIES / FPIAP / EoE), separate pathway','Pollen-food syndrome','Intolerance or non-allergic reaction'],{single:1,show:isFood}),
+  C('dxd','Impression',['Immediate drug hypersensitivity, likely','Non-immediate benign drug rash','Severe cutaneous adverse reaction, avoid','Drug allergy label unlikely, candidate for de-labeling','Intolerance or non-allergic reaction'],{single:1,show:isDrug}),
+  C('sev','Severity of reaction',['Mild (skin only)','Moderate (multi-system, not life-threatening)','Severe (anaphylaxis)'],{single:1})
+ ]},
+
+ {id:'risk',title:'Atopic background and family',items:[
+  Y('co','Comorbidities and risk',['Asthma','Atopic dermatitis','Prior anaphylaxis','Allergic rhinitis','Eosinophilic esophagitis','Known mast cell disorder / raised tryptase','Beta-blocker or ACE-inhibitor use']),
+  C('famhx','Family history',FAMHX),
+  T('growth','Growth and diet: foods tolerated, feeding concerns',{full:1})
  ]},
  {id:'exam',title:'Examination',items:[
   T('vitals','SpO2 / RR / HR / BP'),
@@ -587,13 +639,16 @@ food:{key:'food',title:'PEDIATRIC ALLERGY/IMMUNOLOGY CLINIC - FOOD / MEDICATION 
   Y('ex','Findings now',['Urticaria / angioedema','Eczema','Wheeze','Allergic rhinitis signs','Oropharyngeal edema']),
   T('examx','Other findings',{full:1})
  ]},
- {id:'assess',title:'Assessment',items:[
-  C('dx','Impression',['IgE-mediated food allergy, likely','IgE-mediated food allergy, confirmed (reaction plus sensitization)','Sensitization without clinical allergy, likely tolerant','Non-IgE food allergy (FPIES / FPIAP / EoE), separate pathway','Pollen-food syndrome','Immediate drug hypersensitivity, likely','Non-immediate benign drug rash','Severe cutaneous adverse reaction, avoid','Drug allergy label unlikely, candidate for de-labeling','Intolerance or non-allergic reaction']),
-  C('sev','Severity of index reaction',['Mild (skin only)','Moderate (multi-system, not life-threatening)','Severe (anaphylaxis)'],{single:1}),
-  Y('rf','Risk factors for severe reactions',['Asthma','Prior anaphylaxis','Adolescent age','Delayed epinephrine','Accidental exposures likely','Peanut / tree nut / sesame allergy','Limited access to emergency care']),
-  T('assx','Assessment summary',{full:1,ph:'e.g. Likely IgE-mediated egg allergy with anaphylaxis; supervised baked-egg introduction after testing'})
- ],hint:function(get){
-  var p=[].concat(anaLines(get),cutLines(get));
+ {id:'assess',title:'Overall assessment',items:[
+  T('assx','Assessment summary',{full:1,area:1,ph:'e.g. Likely IgE-mediated egg allergy with anaphylaxis; amoxicillin label low risk, candidate for de-labeling'}),
+  Y('rf','Risk factors for severe reactions',['Asthma','Prior anaphylaxis','Adolescent age','Delayed epinephrine','Accidental exposures likely','Peanut / tree nut / sesame allergy','Limited access to emergency care'])
+ ],hint:function(){
+  var p=[];
+  S.alg.forEach(function(a){
+    var get=algScope(a).get,l=anaLines(get),c=cutLines(get);
+    if(l.length) p.push(algName(a)+': '+l[1]);
+    if(c.length) p.push(algName(a)+': '+c[0]);
+  });
   return p.join(' | ');
  }},
  {id:'plan',title:'Plan',items:[
@@ -610,8 +665,8 @@ food:{key:'food',title:'PEDIATRIC ALLERGY/IMMUNOLOGY CLINIC - FOOD / MEDICATION 
 /* wording used in the progress note when it differs from the on-screen prompt */
 var OUT={
 ad:{cc:'Reason for visit',itch:'Itch NRS',flares:'Flares',bath:'Bathing',tcsx:'Topical steroid details',sys:'Systemic or other therapy',sysx:'Systemic therapy details',fa:'Food reactions',pmeds:'Medication details',symp:'Symptoms in the past 2 weeks',vitals:'Weight and height'},
-asthma:{cc:'Reason for visit',dxinfo:'Asthma diagnosis',onset:'Onset',last:'Last exacerbation',meds:'Current medications',spiro:'Spirometry',pef:'Peak flow',step:'Current treatment step',vitals:'SpO2, RR, HR',growth:'Weight and height',pmeds:'Medication details'},
-food:{cc:'Referral',culprit:'Suspected allergen',when:'Date or age at reaction',course:'Course',txd:'Treatment details',growth:'Growth and diet',growth2:'Weight and height',vitals:'Vital signs',spt:'Skin prick test',comp:'Other results',testx:'Test interpretation',dname:'Drug, dose, route, duration',dind:'Indication',dtol:'Tolerated since',dcon:'Other drugs at the time',frecent:'Foods avoided and accidental exposures',pmeds:'Medication details',sptmm:'Largest skin prick wheal',sige:'Specific IgE'}
+asthma:{cc:'Reason for visit',dxinfo:'Asthma diagnosis',onset:'Onset',last:'Last exacerbation',meds:'Current medications',spiro:'Spirometry',pef:'Peak flow',step:'Current treatment step',growth:'Weight and height',pmeds:'Medication details'},
+food:{cc:'Referral',onset:'Onset after exposure',penscr:'Penicillin low-risk screen',culprit:'Name',when:'Date or age at reaction',course:'Course',txd:'Treatment details',growth:'Growth and diet',growth2:'Weight and height',vitals:'Vital signs',spt:'Skin test details',comp:'Other results',testx:'Test interpretation',dname:'Dose, route, day of therapy',dind:'Indication',dtol:'Tolerated since',dcon:'Other drugs at the time',frecent:'Avoidance and accidental exposures',pmeds:'Medication details',nonige:'Non-IgE features',nonigd:'Delayed or severe features'}
 };
 Object.keys(OUT).forEach(function(k){
   CFG[k].sections.forEach(function(sec){
@@ -619,102 +674,344 @@ Object.keys(OUT).forEach(function(k){
   });
 });
 
-var S={tab:'ad',shared:{agey:'',agem:''},v:{ad:{},asthma:{},food:{}},skip:{ad:{},asthma:{},food:{}}};
-var UPD=[];
+/* ---- Brief mode: only these items are shown. 1 = whole item; a list = only these options (the rest sit behind "+ more") ---- */
+var BRIEF={
+ad:{vtype:1,agey:1,sex:1,who:1,cc:1,interval:1,
+  course:1,flares:1,itch:1,symp:['Itch','Sleep disturbed by itch','Oozing / crusting','Missed school or daycare'],
+  trig:['Heat / sweating','Dry or cold air','Soaps / detergents','Dust mite / bedding','Infections','Foods (suspected)'],
+  emol:1,tcs:1,tcsx:1,topo:['Topical calcineurin inhibitor'],sys:['Oral antihistamine','Oral corticosteroid','Dupilumab'],adh:1,
+  co:['Asthma / recurrent wheeze','Allergic rhinitis','IgE-mediated food allergy','Anaphylaxis history'],
+  inf:['Recurrent impetigo / staph infections','Signs of infection this flare'],
+  viga:1,morph:1,dist:1,comp:['Honey-crusted lesions (impetiginization)','Punched-out erosions / vesicles (eczema herpeticum)'],
+  sev:1,ctrl:1,assx:1,p1:1,p2:1,p3:1,p4:1,pmeds:1,fu:1},
+asthma:{vtype:1,agey:1,sex:1,who:1,cc:1,interval:1,
+  gina:1,saba:1,ocs:1,ed:1,adm:1,last:1,
+  trig:['Viral infections','Exercise','Dust mite','Pollen / season','Tobacco / shisha smoke','Bakhoor / incense / oud smoke'],
+  step:1,ctrl:1,rel:1,dev:1,meds:1,adh:1,tech:['Inhaler technique observed and correct','Has written asthma action plan'],
+  cmb:['Allergic rhinitis','Atopic dermatitis','Food allergy','Reflux','Snoring / sleep apnea'],
+  chest:1,spiro:1,ctrl2:1,sev:1,assx:1,p1:1,pmeds:1,p2:1,p3:1,fu:1},
+food:{vtype:1,agey:1,sex:1,cc:1,
+  foods:1,drugs:1,culprit:1,when:1,onset:1,prior:1,
+  skin:1,resp:1,cv:1,gi:1,
+  tx:['Oral antihistamine','Epinephrine IM','ED visit','Hospital admission'],
+  nonigd:['Blistering / mucosal erosions / skin pain','Fever, facial edema, lymphadenopathy or organ involvement (DRESS features)'],
+  penscr:1,sptmm:1,sige:1,ofc:1,dxf:1,dxd:1,sev:1,
+  co:['Asthma','Atopic dermatitis','Prior anaphylaxis'],assx:1,p1:1,p2:1,p3:1,pmeds:1,fu:1}
+};
+Object.keys(BRIEF).forEach(function(k){
+  var seen={};
+  CFG[k].sections.forEach(function(sec){
+    sec.items.forEach(function(it){
+      var b=BRIEF[k][it.id];
+      if(!b) return;
+      seen[it.id]=1;it.core=1;
+      if(b!==1){
+        it.bo=b;
+        var all=it.opts||it.list;
+        b.forEach(function(o){if(all.indexOf(o)<0) console.warn('Brief option not found: '+k+'.'+it.id+' / '+o);});
+        /* key options always come first and never move; the rest follow them */
+        var ord=all.filter(function(o){return b.indexOf(o)>-1;}).concat(all.filter(function(o){return b.indexOf(o)<0;}));
+        if(it.opts) it.opts=ord;else it.list=ord;
+      }
+    });
+  });
+  Object.keys(BRIEF[k]).forEach(function(id){if(!seen[id]) console.warn('Brief item not found: '+k+'.'+id);});
+});
+
+/* how an item reads inside a sentence when "Label: value" is not natural */
+var SAY={
+ad:{itch:'Itch NRS {v}',bsa:'BSA involved {v}',viga:'vIGA-AD {v}',emol:'Emollient use {v}',adh:'Adherence {v}',onset:'Onset at age {v}'},
+asthma:{saba:'Reliever used {v}',nights:'Night symptoms {v}',feno:'FeNO {v}',adh:'Adherence: {v}',step:'Currently on GINA {v}'},
+food:{sptmm:'Skin prick wheal {v}',sige:'Specific IgE {v}',dxf:'{v}',dxd:'{v}'}
+};
+/* yes/no lists whose options are statements, written as "statement (yes/no)" */
+var ST={ad:['diet','soc'],asthma:['tech','soc','birth'],food:['prior','fdet','dlab']};
+applyWording();
+function applyWording(){
+  Object.keys(CFG).forEach(function(k){
+    CFG[k].sections.forEach(function(sec){
+      sec.items.forEach(function(it){
+        if(SAY[k][it.id]) it.say=SAY[k][it.id];
+        if(ST[k].indexOf(it.id)>-1) it.st=1;
+      });
+    });
+  });
+}
+
 var ORDER=['ad','asthma','food'];
+var MODE_KEY='clinicNoteMode';
+var S={tab:'ad',mode:'brief',shared:{agey:'',agem:''},v:{ad:{},asthma:{},food:{}},skip:{ad:{},asthma:{},food:{}},
+       alg:[],cur:0,uid:0,open:{},more:{}};
+try{var sm=localStorage.getItem(MODE_KEY);if(sm==='full'||sm==='brief') S.mode=sm;}catch(e){}
+function defaultOpen(){S.open={};ORDER.forEach(function(k){S.open['sec-'+k+'-visit']=1;});}
+defaultOpen();
+var UPD=[],POST=[];
+var NOTE=null,EDITED=false;
 
-function g(k){return function(id){if(id==='agey'||id==='agem') return S.shared[id];return S.v[k][id];};}
-function today(){var d=new Date();var m=d.getMonth()+1,dd=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd;}
+/* a scope is where a section reads and writes: a condition tab, or one allergen inside the food tab */
+function mkGet(v,extra){
+  return function(id){
+    if(id==='agey'||id==='agem') return S.shared[id];
+    if(extra&&Object.prototype.hasOwnProperty.call(extra,id)) return extra[id];
+    return v[id];
+  };
+}
+function tabScope(k){return {k:k,p:k,v:S.v[k],skip:S.skip[k],get:mkGet(S.v[k])};}
+function algScope(a){return {k:'food',p:'food-a'+a.uid,v:a.v,skip:a.skip,get:mkGet(a.v,{kind:a.kind}),alg:a};}
+function algName(a){
+  var c=(a.v.culprit||'').trim(),ch=((a.kind==='Food'?a.v.foods:a.v.drugs)||[])[0];
+  if(ch==='Other') ch='';
+  return c||ch||(a.kind+' '+(S.alg.indexOf(a)+1));
+}
+function g(k){return tabScope(k).get;}
 
-function itemLines(it,get){
+var NOTE_TITLE='Allergy/Immunology Clinic Note';
+
+/* ---- the note is built once as a small model, then written out twice:
+        as plain text (what gets pasted into the hospital system) and as HTML (preview / rich paste).
+        It is written as short sentences under plain headings, the way a typed clinic note reads. ---- */
+var HEAD={vtype:1,agey:1,sex:1,who:1};   /* these go into the opening sentence */
+var KEEPCAP=/^(Dennie|Harrison)/;
+function lc(x){
+  x=String(x);
+  return (/^[A-Z][a-z]+(?![A-Za-z])/.test(x)&&!KEEPCAP.test(x))?x.charAt(0).toLowerCase()+x.slice(1):x;
+}
+function cap(x){x=String(x);return /^[a-z][a-z\s\-,.;:\/(]/.test(x)?x.charAt(0).toUpperCase()+x.slice(1):x;}
+function fin(x){x=String(x).trim();return /[.!?]$/.test(x)?x:x+'.';}
+function hasComma(x){return x.replace(/\([^)]*\)/g,'').indexOf(',')>-1;}
+function listJoin(a,conj){
+  if(a.some(hasComma)) return a.join('; ');
+  if(a.length<3) return a.join(' '+conj+' ');
+  return a.slice(0,-1).join(', ')+' '+conj+' '+a[a.length-1];
+}
+function sayIt(it,lab,v){return it.say?it.say.replace('{v}',v):lab+': '+v;}
+/* a list that carries the same name as its section does not repeat it */
+function lead(lab,sec){return sec&&lab.toLowerCase()===sec.title.toLowerCase()?'':lab+': ';}
+function sn(t){return {k:'s',text:fin(cap(t))};}
+function strEntry(s){
+  if(/^WARNING/.test(s)) return {k:'warn',text:s.replace(/^WARNING:\s*/,'')};
+  return sn(s);
+}
+function itemEntries(it,get,sec){
   if(it.show&&!it.show(get)) return null;
-  var v=get(it.id),lab=it.out||it.label;
-  if(it.t==='a'){var am=ageM(get);return am===null?null:['Age: '+ageText(am)];}
-  if(it.t==='s'){var t=scoreText(it,get);return t?[t]:null;}
-  if(it.t==='e'){
-    var e=scoreText(it,get);
-    if(!e) return null;
-    var r=easiCalc(get);
-    return [e,'EASI regions: '+r.parts.join('; ')];
+  var v=get(it.id),lab=it.out||it.label,plan=!!sec&&sec.id==='plan';
+  if(it.t==='a') return null;
+  if(it.t==='s'||it.t==='e'){
+    var t=scoreText(it,get);
+    if(!t) return null;
+    var res=[sn(t)];
+    if(it.t==='e') res.push(sn('EASI by region: '+easiCalc(get).parts.map(lc).join('; ')));
+    return res;
   }
   if(it.t==='c'){
     if(!v||!v.length) return null;
-    if(it.list) return [lab+':'].concat(v.map(function(x){return '- '+x;}));
-    return [lab+': '+v.join(', ')];
+    if(plan&&it.list) return v.map(function(x){return {k:'b',text:x};});
+    var cs=sayIt(it,lab,listJoin(v.map(lc),'and'));
+    return [plan?{k:'b',text:cs}:sn(cs)];
   }
   if(it.t==='y'){
     if(!v) return null;
-    if(it.qa){
-      var q=[lab+':'];
+    if(it.qa||it.st){
+      var parts=[];
       it.list.forEach(function(o){
-        if(v[o]) q.push('- '+(it.lab?it.lab(o,get):o)+': '+(v[o]===1?'Yes':'No'));
+        if(v[o]) parts.push(lc(it.lab?it.lab(o,get):o)+' - '+(v[o]===1?'yes':'no'));
       });
-      if(q.length===1) return null;
-      var ip=it.interp?it.interp(get):null;
-      if(ip) q.push(ip);
+      if(!parts.length) return null;
+      var q=[sn(lab+': '+parts.join('; '))],ip=it.interp?it.interp(get):null;
+      if(ip) q.push(strEntry(ip));
       return q;
     }
-    var p=it.list.filter(function(x){return v[x]===1;}),n=it.list.filter(function(x){return v[x]===-1;}),parts=[];
-    if(p.length) parts.push('positive for '+p.join(', '));
-    if(n.length) parts.push('denies '+n.join(', '));
-    return parts.length?[lab+': '+parts.join('; ')]:null;
+    var p=it.list.filter(function(x){return v[x]===1;}).map(lc),n=it.list.filter(function(x){return v[x]===-1;}).map(lc);
+    if(!p.length&&!n.length) return null;
+    var no=n.length?'no '+listJoin(n,'or'):'';
+    return [sn(lead(lab,sec)+(p.length?listJoin(p,'and')+(no?'; '+no:''):no))];
   }
   if(it.t==='n'){
     if(v===undefined||String(v).trim()==='') return null;
-    var x=Number(v),s=lab+': '+v+(it.suf||'');
-    if(it.band&&isFinite(x)){var b=it.band(x,get);if(b) s+=' ('+b+')';}
-    return [s];
+    var x=Number(v),s=String(v).trim()+(it.suf||'');
+    if(it.band&&isFinite(x)){var b=it.band(x,get);if(b) s+=b.indexOf('(')>-1?' - '+b:' ('+b+')';}
+    return [sn(sayIt(it,lab,s))];
   }
   if(!v||!String(v).trim()) return null;
-  return [lab+': '+String(v).trim()];
+  var val=String(v).trim();
+  if(plan) return val.split(/\n+/).map(function(l){return l.trim();}).filter(Boolean).map(function(l){return {k:'b',text:l};});
+  return [sn(sayIt(it,lab,val.replace(/\s*\n+\s*/g,'; ')))];
 }
 
-function buildNote(){
-  var cfg=CFG[S.tab],get=g(S.tab),out=[];
-  var vt=(get('vtype')||[])[0];
-  out.push(cfg.title+(vt?' ('+vt.toUpperCase()+')':''));
-  out.push('Date: '+today());
+function secEntries(sec,sc){
+  if(sc.skip[sec.id]) return null;
+  if(sec.show&&!sec.show(sc.get)) return null;
+  var en=[],plan=sec.id==='plan';
+  sec.items.forEach(function(it){
+    if(sec.id==='visit'&&HEAD[it.id]) return;
+    var r=itemEntries(it,sc.get,sec);if(r) Array.prototype.push.apply(en,r);
+  });
+  if(sec.calc) sec.calc(sc.get).forEach(function(l){en.push(strEntry(l));});
+  var nt=(sc.v[sec.id+'_note']||'').trim();
+  if(nt){
+    if(plan) nt.split(/\n+/).forEach(function(l){if(l.trim()) en.push({k:'b',text:l.trim()});});
+    else en.push({k:'s',text:fin(nt.replace(/\s*\n+\s*/g,' '))});
+  }
+  return en.length?en:null;
+}
+function buildModel(){
+  var cfg=CFG[S.tab],sc=tabScope(S.tab),get=sc.get,m={title:NOTE_TITLE,open:[],sections:[]};
+  if(!sc.skip.visit){
+    var am=ageM(get),sex=(get('sex')||[])[0],vt=(get('vtype')||[])[0],who=get('who')||[],lead=[];
+    if(am!==null){
+      var y=Math.floor(am/12);
+      lead.push(am%12===0&&y>0?y+'-year-old'+(sex?' '+sex.toLowerCase():''):ageText(am)+' old'+(sex?', '+sex.toLowerCase():''));
+    }else if(sex) lead.push(sex);
+    if(vt) lead.push(vt==='Follow-up'?'follow-up visit':'new patient');
+    if(lead.length) m.open.push(fin(cap(lead.join(', '))));
+    if(who.length) m.open.push('History from '+listJoin(who.map(lc),'and')+'.');
+  }
+  var perDone=false,grouped=false;
   cfg.sections.forEach(function(sec){
-    if(S.skip[S.tab][sec.id]) return;
-    if(sec.show&&!sec.show(get)) return;
-    var lines=[];
-    sec.items.forEach(function(it){var r=itemLines(it,get);if(r) Array.prototype.push.apply(lines,r);});
-    if(sec.calc) Array.prototype.push.apply(lines,sec.calc(get));
-    var nt=(get(sec.id+'_note')||'').trim();
-    if(nt) lines.push(nt);
-    if(lines.length){out.push('');out.push(sec.title.toUpperCase());Array.prototype.push.apply(out,lines);}
+    if(sec.per){
+      if(perDone) return;
+      perDone=true;
+      S.alg.forEach(function(a,i){
+        var asc=algScope(a),nm=algName(a);
+        cfg.sections.forEach(function(ps){
+          if(!ps.per) return;
+          var en=secEntries(ps,asc);
+          if(en){m.sections.push({title:ps.title,entries:en,group:(i+1)+'. '+nm,gsub:a.kind.toLowerCase(),pfx:nm+' ('+a.kind.toLowerCase()+')'});grouped=true;}
+        });
+      });
+      return;
+    }
+    var en=secEntries(sec,sc);
+    if(!en) return;
+    if(sec.id==='visit'){en.forEach(function(e){m.open.push(e.text);});return;}   /* reason for visit joins the opening lines */
+    m.sections.push({title:sec.title,entries:en,group:grouped?'General':''});
+  });
+  return m;
+}
+
+/* consecutive sentences become one paragraph, consecutive plan items one list */
+function blocks(entries){
+  var out=[],cur=null;
+  entries.forEach(function(e){
+    if(e.k==='warn'){out.push({k:'warn',text:e.text});cur=null;return;}
+    var kind=e.k==='b'?'ul':'p';
+    if(!cur||cur.k!==kind){cur={k:kind,items:[]};out.push(cur);}
+    cur.items.push(e.text);
+  });
+  return out;
+}
+function noteText(m){
+  var out=[m.title];
+  if(m.open.length){out.push('');out.push(m.open.join(' '));}
+  m.sections.forEach(function(sec){
+    out.push('');out.push((sec.pfx?sec.pfx+' - ':'')+sec.title+':');
+    blocks(sec.entries).forEach(function(b){
+      if(b.k==='p') out.push(b.items.join(' '));
+      else if(b.k==='ul') b.items.forEach(function(x){out.push('- '+x);});
+      else out.push('WARNING: '+b.text);
+    });
   });
   return out.join('\n');
 }
 
-function answered(cfg,sec){
-  var v=S.v[cfg.key],n=0,get=g(cfg.key);
-  sec.items.forEach(function(it){
-    var x=v[it.id];
-    if(it.show&&!it.show(get)) return;
-    if(it.t==='a'){if(ageM(get)!==null)n++;return;}
-    if(it.t==='c'){if(x&&x.length)n++;}
-    else if(it.t==='y'||it.t==='s'){if(x)n+=Object.keys(x).length;}
-    else if(it.t==='e'){if(x)n+=Object.keys(x).filter(function(r){return x[r].a!==undefined;}).length;}
-    else if(x!==undefined&&String(x).trim()!=='')n++;
+function esc(x){
+  return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/\n/g,'<br>');
+}
+function noteHTML(m){
+  var h=['<div class="n-title"><b>'+esc(m.title)+'</b></div>'],pg='';
+  if(m.open.length) h.push('<div class="n-pt">'+esc(m.open.join(' '))+'</div>');
+  m.sections.forEach(function(sec){
+    if((sec.group||'')!==pg){
+      pg=sec.group||'';
+      if(pg) h.push('<div class="n-g"><b>'+esc(pg)+'</b>'+(sec.gsub?' ('+esc(sec.gsub)+')':'')+'</div>');
+    }
+    h.push('<div class="n-h"><b>'+esc(sec.title)+'</b></div>');
+    blocks(sec.entries).forEach(function(b){
+      if(b.k==='p') h.push('<div class="n-p">'+esc(b.items.join(' '))+'</div>');
+      else if(b.k==='ul') h.push('<ul>'+b.items.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>');
+      else h.push('<div class="n-warn"><b>Warning:</b> '+esc(b.text)+'</div>');
+    });
   });
-  if((v[sec.id+'_note']||'').trim())n++;
-  return n;
+  return h.join('');
+}
+/* plain text of the preview box after the user has typed in it */
+function domText(box){
+  function txt(n){
+    if(n.nodeType===3) return n.data;
+    if(n.nodeName==='BR') return '\n';
+    var t='';for(var c=n.firstChild;c;c=c.nextSibling) t+=txt(c);return t;
+  }
+  var out=[];
+  for(var c=box.firstChild;c;c=c.nextSibling){
+    if(c.nodeType===3){if(c.data.trim()) out.push(c.data);continue;}
+    if(c.nodeType!==1) continue;
+    var cl=c.classList;
+    if(c.nodeName==='UL'||c.nodeName==='OL'){
+      for(var li=c.firstChild;li;li=li.nextSibling) if(li.nodeType===1) out.push('- '+txt(li));
+    }
+    else if(cl.contains('n-h')){out.push('');out.push(txt(c).replace(/:?\s*$/,':'));}
+    else if(cl.contains('n-pt')||cl.contains('n-g')){out.push('');out.push(txt(c));}
+    else if(cl.contains('n-warn')) out.push(txt(c).replace(/^Warning:/,'WARNING:'));
+    else out.push(txt(c));
+  }
+  return out.join('\n');
 }
 
-function renderItem(cfg,it){
-  var w=renderItem0(cfg,it);
-  if(it.show){UPD.push(function(){w.hidden=!it.show(g(cfg.key));});}
+/* ---- what is answered, and what is shown in the current mode ---- */
+function count(it,sc){
+  var x=sc.v[it.id];
+  if(it.t==='a') return ageM(sc.get)!==null?1:0;
+  if(it.t==='c') return x&&x.length?1:0;
+  if(it.t==='y'||it.t==='s') return x?Object.keys(x).length:0;
+  if(it.t==='e') return x?Object.keys(x).filter(function(r){return x[r].a!==undefined;}).length:0;
+  return x!==undefined&&String(x).trim()!==''?1:0;
+}
+function noteVal(sec,sc){return (sc.v[sec.id+'_note']||'').trim();}
+function itemOn(it,sc){
+  if(it.show&&!it.show(sc.get)) return false;
+  return S.mode==='full'||!!it.core||count(it,sc)>0;   /* answered items never disappear */
+}
+function secOn(sec,sc){
+  if(sec.show&&!sec.show(sc.get)) return false;
+  return !!noteVal(sec,sc)||sec.items.some(function(it){return itemOn(it,sc);});
+}
+function answered(sec,sc){
+  var n=0;
+  sec.items.forEach(function(it){if(!it.show||it.show(sc.get)) n+=count(it,sc);});
+  if(noteVal(sec,sc)) n++;
+  return n;
+}
+/* in Brief, long option lists show only the key options until "+ more" is tapped */
+function optHidden(it,sc,o,selected){
+  return S.mode==='brief'&&!!it.bo&&!S.more[sc.p+'/'+it.id]&&it.bo.indexOf(o)<0&&!selected;
+}
+function moreBtn(it,sc,cls){
+  var b=el('button','more'+(cls?' '+cls:'')),key=sc.p+'/'+it.id;b.type='button';b.hidden=true;
+  b.onclick=function(){if(S.more[key]) delete S.more[key];else S.more[key]=1;refresh();};
+  return b;
+}
+/* n = options still hidden, ext = extra options currently on screen */
+function paintMore(it,sc,mb,brk,n,ext){
+  var brief=S.mode==='brief'&&!!it.bo,open=!!S.more[sc.p+'/'+it.id];
+  brk.hidden=!(brief&&ext>0);
+  if(!brief){mb.hidden=true;return;}
+  if(open){mb.hidden=false;mb.textContent='Less';mb.setAttribute('aria-expanded','true');}
+  else{mb.hidden=!n;mb.textContent='+ '+n+' more';mb.setAttribute('aria-expanded','false');}
+}
+
+function renderItem(sc,it){
+  var w=renderItem0(sc,it);
+  UPD.push(function(){w.hidden=!itemOn(it,sc);});
   return w;
 }
-function renderItem0(cfg,it){
-  var k=cfg.key,w;
+function renderItem0(sc,it){
+  var w,fid='f-'+sc.p+'-'+it.id;
   if(it.t==='a'){
     w=el('div','item');w.appendChild(el('span','lbl','Age'));
     var ar=el('div','numwrap'),iy=el('input'),im=el('input'),at=el('span','band');
     iy.type='number';im.type='number';iy.min='0';im.min='0';im.max='11';iy.inputMode='numeric';im.inputMode='numeric';
     iy.placeholder='years';im.placeholder='months';iy.style.maxWidth='88px';im.style.maxWidth='88px';
-    iy.id='f-'+k+'-agey';im.id='f-'+k+'-agem';
+    iy.id='f-'+sc.p+'-agey';im.id='f-'+sc.p+'-agem';
     iy.setAttribute('aria-label','Age in years');im.setAttribute('aria-label','Additional months');
     iy.oninput=function(){S.shared.agey=iy.value;refresh();};
     im.oninput=function(){S.shared.agem=im.value;refresh();};
@@ -722,91 +1019,118 @@ function renderItem0(cfg,it){
     UPD.push(function(){
       if(document.activeElement!==iy) iy.value=S.shared.agey;
       if(document.activeElement!==im) im.value=S.shared.agem;
-      var a=ageM(g(k));at.textContent=a===null?'':ageText(a);
+      var a=ageM(sc.get);at.textContent=a===null?'':ageText(a);
     });
     return w;
   }
   if(it.t==='c'){
     w=el('div','item full');w.appendChild(el('span','lbl',it.label));
-    var row=el('div','chips');row.setAttribute('role','group');row.setAttribute('aria-label',it.label);
-    it.opts.forEach(function(o){
-      var b=el('button','chip',o);b.type='button';b.setAttribute('aria-pressed','false');
+    var row=el('div','chips'),btns=[],mb=moreBtn(it,sc),brk=el('span','brk'),nb=it.bo?it.bo.length:0;brk.hidden=true;
+    row.setAttribute('role','group');row.setAttribute('aria-label',it.label);
+    it.opts.forEach(function(o,oi){
+      if(it.bo&&oi===nb) row.appendChild(brk);
+      var b=el('button','chip',o);b.type='button';
       b.onclick=function(){
-        var cur=S.v[k][it.id]||[],nxt;
-        if(cur.indexOf(o)>-1) nxt=cur.filter(function(x){return x!==o;});
-        else nxt=it.single?[o]:cur.concat([o]);
-        S.v[k][it.id]=nxt;
-        var kids=row.children;for(var i=0;i<kids.length;i++) kids[i].setAttribute('aria-pressed',String(nxt.indexOf(it.opts[i])>-1));
+        var cur=sc.v[it.id]||[];
+        if(cur.indexOf(o)>-1) sc.v[it.id]=cur.filter(function(x){return x!==o;});
+        else sc.v[it.id]=it.single?[o]:cur.concat([o]);
         refresh();
       };
-      row.appendChild(b);
+      row.appendChild(b);btns.push(b);
+    });
+    row.appendChild(mb);
+    UPD.push(function(){
+      var cur=sc.v[it.id]||[],n=0,ext=0;
+      btns.forEach(function(b,i){
+        var on=cur.indexOf(it.opts[i])>-1;
+        b.setAttribute('aria-pressed',String(on));
+        b.hidden=optHidden(it,sc,it.opts[i],on);
+        if(b.hidden) n++;else if(i>=nb) ext++;
+      });
+      paintMore(it,sc,mb,brk,n,ext);
     });
     w.appendChild(row);return w;
   }
   if(it.t==='y'){
     w=el('div','item full');
     var h=el('div','tri-h');h.appendChild(el('span','lbl',it.label));
-    var act=el('span','tri-a'),allno=el('button','mini','All unanswered: No'),clr=el('button','mini','Clear');
-    allno.type='button';clr.type='button';act.append(allno,clr);h.appendChild(act);w.appendChild(h);
-    var rows=el('div','trows'),els=[];
-    var paint=function(){
-      var m=S.v[k][it.id]||{};
-      els.forEach(function(e){
-        var val=m[e.o]||0;
-        e.row.classList.toggle('y',val===1);
-        e.yes.classList.toggle('on',val===1);e.no.classList.toggle('on',val===-1);
-        e.yes.setAttribute('aria-pressed',String(val===1));e.no.setAttribute('aria-pressed',String(val===-1));
-      });
-    };
+    var act=el('span','tri-a'),allno=el('button','mini','Rest: No'),clr=el('button','mini','Clear');
+    allno.type='button';clr.type='button';allno.title='Mark every unanswered item shown here as No';
+    act.append(allno,clr);h.appendChild(act);w.appendChild(h);
+    var rows=el('div','trows'),els=[],mby=moreBtn(it,sc,'row'),brky=el('span','brk'),nby=it.bo?it.bo.length:0;brky.hidden=true;
     var setv=function(o,val){
-      var m=S.v[k][it.id]=S.v[k][it.id]||{};
+      var m=sc.v[it.id]=sc.v[it.id]||{};
       if(m[o]===val) delete m[o];else m[o]=val;
-      paint();refresh();
+      refresh();
     };
-    it.list.forEach(function(o){
-      var r=el('div','trow'),l=el('span','tl',it.lab?it.lab(o,g(k)):o),pm=el('span','pm');
+    it.list.forEach(function(o,oi){
+      if(it.bo&&oi===nby) rows.appendChild(brky);
+      var r=el('div','trow'),l=el('span','tl',it.lab?it.lab(o,sc.get):o),pm=el('span','pm');
       var yes=el('button','tb yes','Yes'),no=el('button','tb no','No');
       yes.type='button';no.type='button';
       yes.setAttribute('aria-label','Yes: '+o);no.setAttribute('aria-label','No: '+o);
       yes.onclick=function(){setv(o,1);};no.onclick=function(){setv(o,-1);};
+      /* tapping the wording itself cycles Yes, No, blank */
+      l.onclick=function(){
+        var m=sc.v[it.id]=sc.v[it.id]||{},cur=m[o]||0;
+        if(cur===0) m[o]=1;else if(cur===1) m[o]=-1;else delete m[o];
+        refresh();
+      };
       pm.append(yes,no);r.append(l,pm);rows.appendChild(r);els.push({o:o,row:r,yes:yes,no:no,l:l});
     });
-    if(it.lab){UPD.push(function(){els.forEach(function(e){e.l.textContent=it.lab(e.o,g(k));});});}
-    allno.onclick=function(){var m=S.v[k][it.id]=S.v[k][it.id]||{};it.list.forEach(function(o){if(!m[o])m[o]=-1;});paint();refresh();};
-    clr.onclick=function(){S.v[k][it.id]={};paint();refresh();};
+    rows.appendChild(mby);
+    UPD.push(function(){
+      var m=sc.v[it.id]||{},n=0,ext=0;
+      els.forEach(function(e,i){
+        var val=m[e.o]||0;
+        if(it.lab) e.l.textContent=it.lab(e.o,sc.get);
+        e.row.classList.toggle('y',val===1);
+        e.yes.classList.toggle('on',val===1);e.no.classList.toggle('on',val===-1);
+        e.yes.setAttribute('aria-pressed',String(val===1));e.no.setAttribute('aria-pressed',String(val===-1));
+        e.row.hidden=optHidden(it,sc,e.o,val!==0);
+        if(e.row.hidden) n++;else if(i>=nby) ext++;
+      });
+      paintMore(it,sc,mby,brky,n,ext);
+    });
+    allno.onclick=function(){
+      var m=sc.v[it.id]=sc.v[it.id]||{};
+      els.forEach(function(e){if(!e.row.hidden&&!m[e.o]) m[e.o]=-1;});
+      refresh();
+    };
+    clr.onclick=function(){sc.v[it.id]={};refresh();};
     w.appendChild(rows);return w;
   }
   if(it.t==='s'){
     w=el('div','item full');
     var hs=el('div','tri-h');hs.appendChild(el('span','lbl',it.label));
-    var acts=el('span','tri-a'),sc=el('span','band'),clrs=el('button','mini','Clear');clrs.type='button';
-    acts.append(sc,clrs);hs.appendChild(acts);w.appendChild(hs);
+    var acts=el('span','tri-a'),sco=el('span','band'),clrs=el('button','mini','Clear');clrs.type='button';
+    acts.append(sco,clrs);hs.appendChild(acts);w.appendChild(hs);
     var qw=el('div'),qrows=[];
-    var paints=function(){
-      var m=S.v[k][it.id]||{};
-      qrows.forEach(function(r,qi){
-        var kids=r.children;
-        for(var i=0;i<kids.length;i++) kids[i].setAttribute('aria-pressed',String(m[qi]===i+(it.min||0)));
-      });
-    };
     it.qs.forEach(function(q,qi){
       var r=el('div','q');r.appendChild(el('div','qt',q.q));
       var ch=el('div','chips');
       q.o.forEach(function(txt,oi){
         var val=oi+(it.min||0),b=el('button','chip',val+'  '+txt);
-        b.type='button';b.setAttribute('aria-pressed','false');
+        b.type='button';
         b.onclick=function(){
-          var m=S.v[k][it.id]=S.v[k][it.id]||{};
+          var m=sc.v[it.id]=sc.v[it.id]||{};
           if(m[qi]===val) delete m[qi];else m[qi]=val;
-          paints();refresh();
+          refresh();
         };
         ch.appendChild(b);
       });
       r.appendChild(ch);qw.appendChild(r);qrows.push(ch);
     });
-    clrs.onclick=function(){S.v[k][it.id]={};paints();refresh();};
+    clrs.onclick=function(){sc.v[it.id]={};refresh();};
     w.appendChild(qw);
-    UPD.push(function(){sc.textContent=scoreText(it,g(k))||'';});
+    UPD.push(function(){
+      var m=sc.v[it.id]||{};
+      qrows.forEach(function(r,qi){
+        var kids=r.children;
+        for(var i=0;i<kids.length;i++) kids[i].setAttribute('aria-pressed',String(m[qi]===i+(it.min||0)));
+      });
+      sco.textContent=scoreText(it,sc.get)||'';
+    });
     return w;
   }
   if(it.t==='e'){
@@ -819,112 +1143,194 @@ function renderItem0(cfg,it){
     trh.appendChild(el('th',null,'Area 0-6'));
     SIGNS_S.forEach(function(s,i){var th=el('th',null,s);th.title=SIGNS[i]+' (0-3)';trh.appendChild(th);});
     thd.appendChild(trh);tbl.appendChild(thd);
-    var tb=el('tbody'),sels=[];
-    var mk=function(max,label,onset){
+    var tb=el('tbody'),sels=[],m0=sc.v[it.id]||{};
+    var mk=function(max,label,i,field){
       var s=el('select');s.setAttribute('aria-label',label);
       var o0=el('option','','');o0.value='';s.appendChild(o0);
       for(var n=0;n<=max;n++){var o=el('option','',String(n));o.value=String(n);s.appendChild(o);}
-      s.onchange=onset;sels.push(s);return s;
+      var cur=(m0['r'+i]||{})[field];s.value=cur===undefined?'':String(cur);
+      s.onchange=function(){
+        var m=sc.v[it.id]=sc.v[it.id]||{};
+        var rv=m['r'+i]=m['r'+i]||{};
+        if(s.value==='') delete rv[field];else rv[field]=Number(s.value);
+        refresh();
+      };
+      sels.push(s);return s;
     };
     REG.forEach(function(r,i){
       var tr=el('tr');tr.appendChild(el('td',null,r.n));
-      var setf=function(field){
-        return function(ev){
-          var m=S.v[k][it.id]=S.v[k][it.id]||{};
-          var rv=m['r'+i]=m['r'+i]||{};
-          if(ev.target.value==='') delete rv[field];else rv[field]=Number(ev.target.value);
-          refresh();
-        };
-      };
-      var td=el('td');td.appendChild(mk(6,r.n+' area',setf('a')));tr.appendChild(td);
-      for(var j=0;j<4;j++){var tdj=el('td');tdj.appendChild(mk(3,r.n+' '+SIGNS[j],setf('s'+j)));tr.appendChild(tdj);}
+      var td=el('td');td.appendChild(mk(6,r.n+' area',i,'a'));tr.appendChild(td);
+      for(var j=0;j<4;j++){var tdj=el('td');tdj.appendChild(mk(3,r.n+' '+SIGNS[j],i,'s'+j));tr.appendChild(tdj);}
       tb.appendChild(tr);
     });
     tbl.appendChild(tb);wrap.appendChild(tbl);w.appendChild(wrap);
     w.appendChild(el('div','legend','Area: 0 none, 1 under 10%, 2 10-29%, 3 30-49%, 4 50-69%, 5 70-89%, 6 90-100%. Signs: Ery erythema, Ind induration / papulation / edema, Exc excoriation, Lic lichenification; 0 none, 1 mild, 2 moderate, 3 severe. Uses the age field above for the regional weights.'));
-    clre.onclick=function(){S.v[k][it.id]={};sels.forEach(function(s){s.value='';});refresh();};
-    UPD.push(function(){se.textContent=scoreText(it,g(k))||'';});
+    clre.onclick=function(){sc.v[it.id]={};sels.forEach(function(s){s.value='';});refresh();};
+    UPD.push(function(){se.textContent=scoreText(it,sc.get)||'';});
     return w;
   }
   if(it.t==='n'){
     w=el('label','item');w.appendChild(el('span','lbl',it.label));
-    var nw=el('div','numwrap'),inp=el('input');inp.type='number';inp.inputMode='decimal';inp.min='0';inp.step='any';inp.id='f-'+k+'-'+it.id;
+    var nw=el('div','numwrap'),inp=el('input');inp.type='number';inp.inputMode='decimal';inp.min='0';inp.step='any';inp.id=fid;
     if(it.ph) inp.placeholder=it.ph;
+    if(sc.v[it.id]!==undefined) inp.value=sc.v[it.id];
     var bd=el('span','band');
-    inp.oninput=function(){S.v[k][it.id]=inp.value;refresh();};
+    inp.oninput=function(){sc.v[it.id]=inp.value;refresh();};
     nw.append(inp,bd);w.appendChild(nw);
     UPD.push(function(){
-      var v=S.v[k][it.id],x=Number(v);
-      bd.textContent=(it.band&&v!==undefined&&String(v).trim()!==''&&isFinite(x))?it.band(x,g(k)):'';
+      var v=sc.v[it.id],x=Number(v);
+      bd.textContent=(it.band&&v!==undefined&&String(v).trim()!==''&&isFinite(x))?it.band(x,sc.get):'';
     });
     return w;
   }
   w=el('label','item'+(it.full?' full':''));w.appendChild(el('span','lbl',it.label));
   var f=el(it.area?'textarea':'input');
   if(it.area) f.rows=2;else f.type='text';
-  f.id='f-'+k+'-'+it.id;f.placeholder=it.ph||'';f.autocomplete='off';
-  f.oninput=function(){S.v[k][it.id]=f.value;refresh();};
+  f.id=fid;f.placeholder=it.ph||'';f.autocomplete='off';
+  if(sc.v[it.id]!==undefined) f.value=sc.v[it.id];
+  f.oninput=function(){sc.v[it.id]=f.value;refresh();};
   w.appendChild(f);return w;
 }
 
-function renderSection(cfg,sec){
-  var k=cfg.key,card=el('section','sec');card.id='sec-'+k+'-'+sec.id;
-  var head=el('div','sec-h'),tg=el('button','sec-t');tg.type='button';tg.setAttribute('aria-expanded','true');
+/* ---- sections: closed by default, one open at a time ---- */
+function setOpen(card,on){
+  card.classList.toggle('closed',!on);
+  card.querySelector('.sec-t').setAttribute('aria-expanded',String(on));
+  if(on) S.open[card.id]=1;else delete S.open[card.id];
+}
+function shownCards(card){
+  var all=card.closest('.form').querySelectorAll('.sec'),out=[];
+  for(var i=0;i<all.length;i++) if(!all[i].hidden) out.push(all[i]);
+  return out;
+}
+function nextCard(card){
+  var c=shownCards(card),i=c.indexOf(card);
+  return i>-1&&i<c.length-1?c[i+1]:null;
+}
+function openCard(card,scroll){
+  shownCards(card).forEach(function(c){if(c!==card) setOpen(c,false);});
+  setOpen(card,true);
+  if(scroll!==false) requestAnimationFrame(function(){
+    card.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  });
+}
+function renderSection(sc,sec){
+  var card=el('section','sec');card.id='sec-'+sc.p+'-'+sec.id;card.dataset.title=sec.title;
+  var open=!!S.open[card.id];
+  if(!open) card.classList.add('closed');
+  var head=el('div','sec-h'),tg=el('button','sec-t');tg.type='button';tg.setAttribute('aria-expanded',String(open));
   var meta=el('span','sec-meta','');tg.append(el('span','sec-name',sec.title),meta);
-  tg.onclick=function(){var c=card.classList.toggle('closed');tg.setAttribute('aria-expanded',String(!c));};
-  var sk=el('label','skip'),cb=el('input');cb.type='checkbox';cb.id='skip-'+k+'-'+sec.id;
+  tg.onclick=function(){
+    if(card.classList.contains('closed')) openCard(card);else setOpen(card,false);
+  };
+  var sk=el('label','skip'),cb=el('input');cb.type='checkbox';cb.id='skip-'+sc.p+'-'+sec.id;
+  cb.checked=!!sc.skip[sec.id];card.classList.toggle('skipped',cb.checked);
+  sk.title='Leave this section out of the note';
   sk.append(cb,el('span',null,'Skip'));
-  cb.onchange=function(){S.skip[k][sec.id]=cb.checked;card.classList.toggle('skipped',cb.checked);refresh();};
+  cb.onchange=function(){sc.skip[sec.id]=cb.checked;card.classList.toggle('skipped',cb.checked);refresh();};
   head.append(tg,sk);
   var body=el('div','sec-b'),grid=el('div','grid');
-  sec.items.forEach(function(it){grid.appendChild(renderItem(cfg,it));});
-  grid.appendChild(renderItem(cfg,{t:'t',id:sec.id+'_note',label:'Notes',full:1,area:1,ph:'Free text for anything not listed'}));
+  sec.items.forEach(function(it){grid.appendChild(renderItem(sc,it));});
+  grid.appendChild(renderItem(sc,{t:'t',id:sec.id+'_note',label:'Notes',full:1,area:1,core:1,ph:'Free text for anything not listed'}));
   var info=el('div','info');info.hidden=true;
-  body.append(grid,info);card.append(head,body);
+  var nx=el('button','next');nx.type='button';
+  nx.onclick=function(){var n=nextCard(card);if(n) openCard(n);};
+  body.append(grid,info,nx);card.append(head,body);
   UPD.push(function(){
-    card.hidden=!!(sec.show&&!sec.show(g(k)));
-    var n=answered(cfg,sec);
-    meta.textContent=S.skip[k][sec.id]?'Skipped, not in note':(n?n+' answered':'');
-    var get=g(k),lines=[];
-    if(sec.hint){var h=sec.hint(get);if(h) lines.push(h);}
-    if(sec.calc) Array.prototype.push.apply(lines,sec.calc(get));
+    card.hidden=!secOn(sec,sc);
+    var n=answered(sec,sc);
+    meta.textContent=sc.skip[sec.id]?'Skipped, not in note':(n?n+' answered':'');
+    meta.className='sec-meta'+(n&&!sc.skip[sec.id]?' has':'');
+    var lines=[];
+    if(sec.hint){var h=sec.hint(sc.get);if(h) lines.push(h);}
+    if(sec.calc) Array.prototype.push.apply(lines,sec.calc(sc.get));
     info.hidden=!lines.length;info.textContent='';
     lines.forEach(function(l){
       var d=el('div',/^WARNING/.test(l)?'warnline':null,l);info.appendChild(d);
     });
   });
+  POST.push(function(){
+    var n=nextCard(card);nx.hidden=!n;
+    if(n) nx.textContent='Next: '+n.dataset.title+' →';
+  });
   return card;
 }
 
+/* ---- food tab: one block per suspected food or medication ---- */
+function addAlg(kind){
+  var a={uid:++S.uid,kind:kind,v:{},skip:{}};
+  S.alg.push(a);S.cur=S.alg.length-1;
+  Object.keys(S.open).forEach(function(id){if(id.indexOf('sec-food')===0) delete S.open[id];});
+  S.open['sec-food-a'+a.uid+'-exp']=1;
+  build();refresh();
+  var c=document.getElementById('sec-food-a'+a.uid+'-exp');
+  if(c) c.scrollIntoView({block:'start'});
+}
+function renderAllergens(cfg){
+  var box=el('div','algs'),hd=el('div','alg-h');
+  hd.append(el('span','alg-t','Allergens'),el('span','alg-s','Describe each food or medication on its own: reaction, tests and impression.'));
+  box.appendChild(hd);
+  var bar=el('div','alg-bar');
+  S.alg.forEach(function(a,i){
+    var b=el('button','alg-pill');b.type='button';b.setAttribute('aria-pressed',String(i===S.cur));
+    b.onclick=function(){if(S.cur!==i){S.cur=i;build();refresh();}};
+    bar.appendChild(b);
+    UPD.push(function(){b.textContent=(i+1)+'. '+algName(a);});
+  });
+  ['Food','Medication'].forEach(function(kind){
+    var b=el('button','alg-add','+ Add '+kind.toLowerCase());b.type='button';
+    b.onclick=function(){addAlg(kind);};bar.appendChild(b);
+  });
+  box.appendChild(bar);
+  if(!S.alg.length){
+    box.appendChild(el('div','alg-empty','Nothing added yet. Add the first suspected food or medication to start.'));
+    return box;
+  }
+  if(S.cur>=S.alg.length) S.cur=S.alg.length-1;
+  var a=S.alg[S.cur],sc=algScope(a),body=el('div','alg-body'),top=el('div','alg-top'),nm=el('b'),rm=el('button','mini','Remove');
+  rm.type='button';
+  var armedRm=null;
+  rm.onclick=function(){
+    if(!armedRm){
+      rm.textContent='Tap again to remove';rm.classList.add('warn');
+      armedRm=setTimeout(function(){armedRm=null;rm.textContent='Remove';rm.classList.remove('warn');},3000);
+      return;
+    }
+    clearTimeout(armedRm);
+    S.alg.splice(S.alg.indexOf(a),1);S.cur=Math.max(0,S.cur-1);
+    build();refresh();toast('Allergen removed');
+  };
+  top.append(nm,rm);body.appendChild(top);
+  UPD.push(function(){nm.textContent=(S.alg.indexOf(a)+1)+'. '+algName(a)+' ('+a.kind.toLowerCase()+')';});
+  cfg.sections.forEach(function(sec){if(sec.per) body.appendChild(renderSection(sc,sec));});
+  box.appendChild(body);
+  return box;
+}
+
 function build(){
-  UPD=[];
-  var forms=$('#forms'),navs=$('#navs');forms.textContent='';navs.textContent='';
+  UPD=[];POST=[];
+  var forms=$('#forms');forms.textContent='';
   ORDER.forEach(function(key){
-    var cfg=CFG[key],wrap=el('div');wrap.id='form-'+key;wrap.hidden=(key!==S.tab);
-    var nav=el('div','nav');nav.id='nav-'+key;nav.hidden=(key!==S.tab);
+    var cfg=CFG[key],sc=tabScope(key),wrap=el('div','form');wrap.id='form-'+key;wrap.hidden=(key!==S.tab);
+    var perDone=false;
     cfg.sections.forEach(function(sec){
-      wrap.appendChild(renderSection(cfg,sec));
-      var b=el('button',null);b.type='button';
-      b.append(el('span','dot'),document.createTextNode(sec.title));
-      b.onclick=function(){
-        var card=document.getElementById('sec-'+key+'-'+sec.id);
-        if(card.classList.contains('closed')){card.classList.remove('closed');card.querySelector('.sec-t').setAttribute('aria-expanded','true');}
-        card.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-      };
-      nav.appendChild(b);
-      UPD.push(function(){
-        var skipped=!!S.skip[key][sec.id];
-        b.hidden=!!(sec.show&&!sec.show(g(key)));
-        b.className=skipped?'sk':(answered(cfg,sec)?'on':'');
-      });
+      if(sec.per){
+        if(!perDone){perDone=true;wrap.appendChild(renderAllergens(cfg));}
+        return;
+      }
+      wrap.appendChild(renderSection(sc,sec));
     });
-    forms.appendChild(wrap);navs.appendChild(nav);
+    forms.appendChild(wrap);
   });
 }
 
 function refresh(){
   UPD.forEach(function(f){f();});
-  $('#note').value=buildNote();
+  POST.forEach(function(f){f();});
+  NOTE=buildModel();EDITED=false;
+  var box=$('#note');
+  box.innerHTML=noteHTML(NOTE);
+  box.dataset.empty=(NOTE.sections.length||NOTE.open.length)?'0':'1';
 }
 
 function toast(msg){
@@ -932,25 +1338,50 @@ function toast(msg){
   clearTimeout(toast.id);toast.id=setTimeout(function(){t.hidden=true;},2200);
 }
 function copyNote(){
-  var ta=$('#note'),text=ta.value;
+  var box=$('#note');
+  var text=EDITED?domText(box):noteText(NOTE),html=EDITED?box.innerHTML:noteHTML(NOTE);
+  function done(){toast('Note copied');}
   function fallback(){
     document.body.classList.add('sheet');
-    ta.focus();ta.select();
+    var r=document.createRange();r.selectNodeContents(box);
+    var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);
     var ok=false;try{ok=document.execCommand('copy');}catch(e){}
     toast(ok?'Note copied':'Selected. Press Ctrl/Cmd+C to copy');
   }
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(function(){toast('Note copied');},fallback);
-  }else fallback();
+  function plain(){
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done,fallback);
+    else fallback();
+  }
+  /* formatted + plain together: rich editors keep headings and bullets, plain fields get clean text */
+  if(navigator.clipboard&&navigator.clipboard.write&&window.ClipboardItem){
+    try{
+      navigator.clipboard.write([new ClipboardItem({
+        'text/plain':new Blob([text],{type:'text/plain'}),
+        'text/html':new Blob([html],{type:'text/html'})
+      })]).then(done,plain);
+    }catch(e){plain();}
+  }else plain();
 }
 
 function setTab(key){
-  S.tab=key;$('#app').dataset.tab=key;
+  S.tab=key;$('#app').dataset.tab=key;document.body.dataset.tab=key;
   ORDER.forEach(function(k){
-    $('#form-'+k).hidden=(k!==key);$('#nav-'+k).hidden=(k!==key);
+    $('#form-'+k).hidden=(k!==key);
     $('#tab-'+k).setAttribute('aria-selected',String(k===key));
   });
   refresh();window.scrollTo(0,0);measure();
+}
+function setMode(m){
+  S.mode=m;S.more={};
+  try{localStorage.setItem(MODE_KEY,m);}catch(e){}
+  paintMode();refresh();measure();
+}
+function paintMode(){
+  $('#mode-brief').setAttribute('aria-pressed',String(S.mode==='brief'));
+  $('#mode-full').setAttribute('aria-pressed',String(S.mode==='full'));
+  $('#tip').textContent=S.mode==='brief'
+    ?'Brief: essential questions only. Tap a section to open it; blank items stay out of the note. Switch to Full for every question.'
+    :'Full: every question. Tap a section to open it; blank items stay out of the note. Switch to Brief for a faster visit.';
 }
 function measure(){
   var h=$('#hdr').offsetHeight;
@@ -967,9 +1398,12 @@ $('#reset').onclick=function(){
   }
   clearTimeout(armed);armed=null;b.textContent='New patient';b.classList.remove('warn');
   S.v={ad:{},asthma:{},food:{}};S.skip={ad:{},asthma:{},food:{}};S.shared={agey:'',agem:''};
+  S.alg=[];S.cur=0;S.more={};defaultOpen();
   build();refresh();window.scrollTo(0,0);toast('Cleared. Ready for the next patient');
 };
 ORDER.forEach(function(k){$('#tab-'+k).onclick=function(){setTab(k);};});
+$('#mode-brief').onclick=function(){setMode('brief');};$('#mode-full').onclick=function(){setMode('full');};
+$('#note').addEventListener('input',function(){EDITED=true;this.dataset.empty='0';});
 $('#copy1').onclick=copyNote;$('#copy2').onclick=copyNote;
 $('#peek').onclick=function(){
   var open=document.body.classList.toggle('sheet');
@@ -977,7 +1411,7 @@ $('#peek').onclick=function(){
 };
 $('#close').onclick=function(){document.body.classList.remove('sheet');$('#peek').textContent='Preview note';};
 
-build();refresh();measure();
+paintMode();build();refresh();measure();
 window.addEventListener('resize',measure);
 if(window.ResizeObserver){new ResizeObserver(measure).observe($('#hdr'));}
 })();
