@@ -15,6 +15,7 @@
   --bg:#F4F6F8; --surface:#FFFFFF; --ink:#16212B; --muted:#5A6A77; --line:#D9E1E7; --field:#FFFFFF;
   --neg:#44525E; --on:#FFFFFF; --crit:#B42318;
   --ad:#B2354F; --ad-soft:#FBE8ED; --as:#1D5FAE; --as-soft:#E4EFFB; --fd:#23775A; --fd-soft:#E2F3EC;
+  --dr:#7A3E9D; --dr-soft:#F1E6F7; --ur:#B4541A; --ur-soft:#FBEBDD; --rh:#0F7285; --rh-soft:#DDF1F4; --cj:#4450B5; --cj-soft:#E5E8FA; --gn:#3B4A57; --gn-soft:#E7ECF0;
   --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
@@ -23,22 +24,30 @@
     --bg:#0E151B; --surface:#16202A; --ink:#E6ECF1; --muted:#9DADBA; --line:#2A3945; --field:#101A22;
     --neg:#6B7C8A; --on:#0E151B; --crit:#FF8F85;
     --ad:#EE7B97; --ad-soft:#3A1F29; --as:#78AEEB; --as-soft:#1B2E45; --fd:#6CC79B; --fd-soft:#173528; color-scheme:dark;
+  --dr:#C79BE3; --dr-soft:#2E1F3A; --ur:#F0A36B; --ur-soft:#3A2616; --rh:#62C3D4; --rh-soft:#12313A; --cj:#9AA5F2; --cj-soft:#1F2446; --gn:#B4C2CE; --gn-soft:#22303B;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0E151B; --surface:#16202A; --ink:#E6ECF1; --muted:#9DADBA; --line:#2A3945; --field:#101A22;
   --neg:#6B7C8A; --on:#0E151B; --crit:#FF8F85;
   --ad:#EE7B97; --ad-soft:#3A1F29; --as:#78AEEB; --as-soft:#1B2E45; --fd:#6CC79B; --fd-soft:#173528; color-scheme:dark;
+  --dr:#C79BE3; --dr-soft:#2E1F3A; --ur:#F0A36B; --ur-soft:#3A2616; --rh:#62C3D4; --rh-soft:#12313A; --cj:#9AA5F2; --cj-soft:#1F2446; --gn:#B4C2CE; --gn-soft:#22303B;
 }
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45;padding-inline:16px;padding-block:0 100px}
-.app{--accent:var(--ad);--accent-soft:var(--ad-soft);max-width:1240px;margin-inline:auto}
+.app{--accent:var(--gn);--accent-soft:var(--gn-soft);max-width:1240px;margin-inline:auto}
 .app[data-tab="asthma"]{--accent:var(--as);--accent-soft:var(--as-soft)}
 .app[data-tab="food"]{--accent:var(--fd);--accent-soft:var(--fd-soft)}
 /* the bottom bar and toast sit outside .app, so they need the accent too */
-body{--accent:var(--ad);--accent-soft:var(--ad-soft)}
+body{--accent:var(--gn);--accent-soft:var(--gn-soft)}
 body[data-tab="asthma"]{--accent:var(--as);--accent-soft:var(--as-soft)}
 body[data-tab="food"]{--accent:var(--fd);--accent-soft:var(--fd-soft)}
+.app[data-tab="ad"],body[data-tab="ad"]{--accent:var(--ad);--accent-soft:var(--ad-soft)}
+.app[data-tab="drug"],body[data-tab="drug"]{--accent:var(--dr);--accent-soft:var(--dr-soft)}
+.app[data-tab="urt"],body[data-tab="urt"]{--accent:var(--ur);--accent-soft:var(--ur-soft)}
+.app[data-tab="ar"],body[data-tab="ar"]{--accent:var(--rh);--accent-soft:var(--rh-soft)}
+.app[data-tab="ac"],body[data-tab="ac"]{--accent:var(--cj);--accent-soft:var(--cj-soft)}
+
 button,input,textarea,select{font-family:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
@@ -46,8 +55,10 @@ button,input,textarea,select{font-family:inherit}
 .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .brand{font-weight:600;font-size:15px;letter-spacing:.01em}
 .brand small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
-.tabs{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
-.tab{padding:9px 14px;font-weight:600;font-size:14px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.tabs{display:flex;max-width:100%;border:1px solid var(--line);border-radius:8px;overflow-x:auto;scrollbar-width:none;background:var(--surface)}
+.tabs::-webkit-scrollbar{display:none}
+.tabrow{order:3;width:100%;min-width:0}
+.tab{flex:none;white-space:nowrap;padding:9px 14px;font-weight:600;font-size:14px;border:0;background:transparent;color:var(--ink);cursor:pointer}
 .tab[aria-selected="true"]{background:var(--accent);color:var(--on)}
 .mini{font-size:12.5px;padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:var(--field);color:var(--ink);cursor:pointer}
 .mini:hover{border-color:var(--accent)}
@@ -130,6 +141,24 @@ select{font-size:16px;padding:6px 4px;border:1px solid var(--line);border-radius
 .alg-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 8px}
 .alg-top b{font-size:15px;min-width:0;overflow-wrap:anywhere}
 .alg-body .sec:last-child{margin-bottom:0}
+.sug{margin-top:12px;padding:10px 12px;border:1px solid var(--accent);border-radius:8px;background:var(--accent-soft)}
+.sug-h{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin-bottom:6px}
+.sug-h b{font-size:14.5px}
+.sug-h span,.sug-e{font-size:12.5px;color:var(--muted)}
+.sug-r{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 10px;margin-top:6px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.sug-t{min-width:0}
+.sug-x{font-size:14px}
+.sug-w{font-size:12.5px;color:var(--muted);margin-top:1px}
+.sug-a{display:flex;gap:6px;flex:none}
+.sug-a .add{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
+.sug-r.warn .sug-x{color:var(--crit);font-weight:600}
+.sug-r.added{border-color:var(--accent)}
+.sug-r.added .sug-w{color:var(--accent);font-weight:600}
+.sug-r.ignored{opacity:.55}
+.sug-r.ignored .sug-x{text-decoration:line-through}
+.sug-r.stale{border-style:dashed}
+.sug-r.stale .sug-w{color:var(--crit)}
+@media (max-width:560px){.sug-r{flex-direction:column;align-items:stretch}.sug-a{justify-content:flex-end}}
 .n-g{margin:20px 0 -6px;padding:6px 10px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-size:14.5px}
 
 .note{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-width:0}
@@ -177,22 +206,17 @@ select{font-size:16px;padding:6px 4px;border:1px solid var(--line);border-radius
 @media (max-width:560px){
   .brand small{display:none}
   .rt{width:100%;justify-content:space-between}
-  .tabs{width:100%}
-  .tab{flex:1;padding:9px 4px;font-size:13px}
+  .tab{padding:9px 11px;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="app" id="app" data-tab="ad">
+<div class="app" id="app" data-tab="gen">
   <header class="hdr" id="hdr">
     <div class="top">
       <div class="brand">Allergy-Immunology clinic<small>Progress note builder</small></div>
-      <div class="tabs" role="tablist" aria-label="Condition">
-        <button class="tab" role="tab" id="tab-ad" aria-selected="true" type="button">Atopic dermatitis</button>
-        <button class="tab" role="tab" id="tab-asthma" aria-selected="false" type="button">Asthma</button>
-        <button class="tab" role="tab" id="tab-food" aria-selected="false" type="button">Food / drug allergy</button>
-      </div>
+<div class="tabrow"><div class="tabs" role="tablist" aria-label="Pages" id="tabs"></div></div>
       <div class="rt">
         <div class="modes" role="group" aria-label="Level of detail">
           <button class="mode" id="mode-brief" type="button" aria-pressed="true" title="Only the essential questions">Brief</button>
@@ -219,7 +243,7 @@ select{font-size:16px;padding:6px 4px;border:1px solid var(--line);border-radius
     </aside>
   </div>
 
-  <p class="foot">Built from the AAAAI/ACAAI atopic dermatitis practice parameter, AAD atopic dermatitis guidelines, GINA, NAEPP EPR-3 and its 2020 update, the EAACI food allergy and anaphylaxis guidelines, the NIAID/FAAN anaphylaxis criteria, and the EAACI/AAAAI drug allergy practice parameters. Anything left blank stays out of the note, and nothing is saved or sent. Scores appear only for the ages they are validated in: POEM and EASI (children), itch NRS (8 years and over), C-ACT (4-11 years), ACT (12 years and over), plus the GINA symptom questions. Penicillin history uses a guideline-based low-risk screen, not an adult score. Item wording is shortened; use the licensed questionnaires where required. Prompts support documentation and do not replace clinical judgment or local protocols.</p>
+  <p class="foot">Built from the AAAAI/ACAAI atopic dermatitis practice parameter, AAD atopic dermatitis guidelines, GINA, NAEPP EPR-3 and its 2020 update, the EAACI food allergy and anaphylaxis guidelines, the NIAID/FAAN anaphylaxis criteria, the EAACI/AAAAI drug allergy practice parameters, the international EAACI/GA2LEN/EuroGuiDerm/APAAACI urticaria guideline, and ARIA for allergic rhinitis. Anything left blank stays out of the note, and nothing is saved or sent. Scores appear only for the ages they are validated in: POEM and EASI (children), itch NRS (8 years and over), C-ACT (4-11 years), ACT (12 years and over), plus the GINA symptom questions. Penicillin history uses a guideline-based low-risk screen, not an adult score. Suggested assessments are prompts drawn from the entered answers; they are added to the note only when chosen. Item wording is shortened; use the licensed questionnaires where required. Prompts support documentation and do not replace clinical judgment or local protocols.</p>
 </div>
 
 <div class="bar" id="bar">
@@ -316,12 +340,12 @@ function scoreText(it,get){
     for(var i=0;i<n;i++){if(v[i]!==undefined){a++;tot+=v[i];}}
     if(!a) return null;
     if(a<n) return it.short+' incomplete ('+a+'/'+n+' items answered, partial sum '+tot+')';
-    return it.short+' '+tot+'/'+it.max+' ('+it.band(tot)+')';
+    return it.short+' '+tot+'/'+it.max;
   }
   if(it.t==='e'){
     var r=easiCalc(get);
     if(!r.ans) return null;
-    var s='EASI '+r.tot+'/72 ('+easiBand(r.tot)+')',f=[];
+    var s='EASI '+r.tot+'/72',f=[];
     if(r.ans<4) f.push(r.ans+'/4 regions entered');
     if(r.miss) f.push(r.miss+' blank sign scores counted as 0');
     if(!r.known) f.push('age not entered, age 8+ multipliers used');
@@ -351,85 +375,113 @@ function ginaCat(get){
   return {a:a,p:p,cat:p===0?'well controlled':p<=2?'partly controlled':'uncontrolled'};
 }
 
-/* ---- food / drug helpers ---- */
-var ONSET=['Under 5 min','5-30 min','30-60 min','1-2 h','2-6 h','6-24 h','1 day or more'];
+/* ---- small helpers for reading answers ---- */
 function pos(get,id,opt){var m=get(id);return !!(m&&m[opt]===1);}
+function neg(get,id,opt){var m=get(id);return !!(m&&m[opt]===-1);}
 function anyPos(get,id,list){return list.some(function(o){return pos(get,id,o);});}
-function onsetLines(get){
-  var o=(get('onset')||[])[0];
-  if(!o) return [];
-  var i=ONSET.indexOf(o);
-  if(i<=3) return ['Timing: onset within 2 h of exposure, consistent with an immediate (IgE-mediated) pattern'];
-  if(i===4) return ['Timing: onset 2-6 h after exposure; typical IgE reactions are earlier for foods (consider FPIES if repetitive vomiting), though immediate drug reactions can occur up to 6 h'];
-  return ['Timing: onset more than 6 h after exposure, a delayed (non-IgE) mechanism is more likely'];
-}
+function posList(get,id){var m=get(id)||{};return Object.keys(m).filter(function(o){return m[o]===1;});}
+function one(get,id){return (get(id)||[])[0];}
+function has(get,id,opt){return (get(id)||[]).indexOf(opt)>-1;}
+function num(get,id){var v=get(id);if(v===undefined||String(v).trim()===''||!isFinite(Number(v))) return null;return Number(v);}
+function scoreTot(it,get){var v=get(it.id)||{},tot=0;for(var i=0;i<it.qs.length;i++){if(v[i]===undefined) return null;tot+=v[i];}return tot;}
+
+/* ---- conditions that can be combined in one note ---- */
+var CONDS=[{k:'ad',name:'Atopic dermatitis'},{k:'asthma',name:'Asthma'},{k:'food',name:'Food allergy'},{k:'drug',name:'Drug allergy'},
+           {k:'urt',name:'Urticaria'},{k:'ar',name:'Allergic rhinitis'},{k:'ac',name:'Allergic conjunctivitis'}];
+var CNAMES=CONDS.map(function(c){return c.name;});
+var CMAP={},OPT_COND={};
+CONDS.forEach(function(c){CMAP[c.k]=c;OPT_COND[c.name]=c.k;});
+function isSel(k){var g=S.v.gen,n=CMAP[k].name;return (g.kc||[]).indexOf(n)>-1||(g.ref||[]).indexOf(n)>-1;}
+function selConds(){return CONDS.filter(function(c){return isSel(c.k);});}
+function genGet(id){return tabScope('gen').get(id);}
+var isFU=function(){return one(genGet,'vtype')!=='New patient';};
+function IV(){return C('interval','Since last visit',['Better','Same','Worse'],{single:1,show:isFU});}
+
+/* ---- food / drug: lists shared by both ---- */
+var ONSET=['Under 5 min','5-30 min','30-60 min','1-2 h','2-6 h','6-24 h','1 day or more'];
 var SK=['Hives (urticaria)','Angioedema (lips, face, eyes)','Generalized flushing'];
 var RS=['Wheeze','Stridor / hoarse voice / throat tightness','Shortness of breath','Hypoxia / cyanosis'];
 var CV=['Hypotension / collapse','Syncope / dizziness','Pallor or floppiness (infant)','Altered consciousness / sense of doom'];
 var GI=['Repetitive vomiting','Severe abdominal pain / cramps'];
-function anaLines(get){
-  var s=anyPos(get,'skin',SK),r=anyPos(get,'resp',RS),c=anyPos(get,'cv',CV),g=anyPos(get,'gi',GI),inv=[];
-  if(s) inv.push('skin/mucosal');if(r) inv.push('respiratory');if(c) inv.push('cardiovascular');if(g) inv.push('gastrointestinal');
-  if(!inv.length) return [];
-  var met=(s&&(r||c))||inv.length>=2||pos(get,'cv','Hypotension / collapse');
-  return ['Systems involved: '+inv.join(', '),'Anaphylaxis clinical criteria (NIAID/FAAN): '+(met?'MET (confirm exposure to a likely allergen)':'not met by the entered findings')];
-}
 var CUT=['Blistering / mucosal erosions / skin pain','Fever, facial edema, lymphadenopathy or organ involvement (DRESS features)'];
-function cutLines(get){
-  return anyPos(get,'nonigd',CUT)?['WARNING: features of a severe cutaneous adverse reaction (SJS/TEN/DRESS). Avoid re-exposure, no skin test or challenge, urgent specialist review.']:[];
-}
 var R1='Benign non-urticarial rash only',R2='Immediate features (hives, angioedema, wheeze, low blood pressure)',R3='Severe features (blistering, mucosal lesions, fever, organ involvement)',R4='Serum-sickness-like illness';
-function penInterp(get){
-  var m=get('penscr')||{};
-  if(m[R2]===1||m[R3]===1||m[R4]===1) return 'Interpretation: not low risk by history; allergist-led testing before any challenge (no challenge if severe cutaneous features)';
-  if(m[R1]===1&&m[R2]===-1&&m[R3]===-1&&m[R4]===-1) return 'Interpretation: low-risk history (benign rash only); candidate for a supervised direct oral amoxicillin challenge per drug allergy practice parameters';
-  return null;
-}
-var isFood=function(get){return get('kind')==='Food';};
-var isDrug=function(get){return get('kind')==='Medication';};
-var isPen=function(get){return isDrug(get)&&(get('drugs')||[]).indexOf('Penicillin / amoxicillin')>-1;};
+var isPen=function(get){return has(get,'drugs','Penicillin / amoxicillin');};
+var F_FPIES='Repetitive vomiting 1-4 h after food with lethargy or pallor (FPIES)',F_FPIAP='Blood or mucus in stool (FPIAP)',F_EOE='Dysphagia, food impaction or chronic reflux (EoE)',F_PFS='Oral itch only with raw fruit or vegetables (pollen-food syndrome)';
+var D_SSL='Serum-sickness-like (joint pain, rash, fever 1-3 weeks later)',D_BEN='Benign delayed rash during a viral illness or antibiotic course';
+function SX(){return {id:'sx',per:1,title:'Reaction symptoms',items:[
+  Y('skin','Skin and mucosal',['Hives (urticaria)','Angioedema (lips, face, eyes)','Generalized flushing','Itch only','Oral itch / tingling only','Eczema flare']),
+  Y('resp','Respiratory',['Wheeze','Stridor / hoarse voice / throat tightness','Shortness of breath','Cough','Hypoxia / cyanosis','Sneezing / rhinorrhea / eye symptoms']),
+  Y('cv','Cardiovascular and neurologic',['Hypotension / collapse','Syncope / dizziness','Pallor or floppiness (infant)','Tachycardia','Altered consciousness / sense of doom']),
+  Y('gi','Gastrointestinal',['Repetitive vomiting','Severe abdominal pain / cramps','Diarrhea','Single vomit only'])
+ ]};}
+function TX(){return {id:'tx',per:1,title:'Treatment and outcome',items:[
+  Y('tx','Treatment received',['Oral antihistamine','Epinephrine IM','Nebulized bronchodilator','Systemic corticosteroid','IV fluids','ED visit','Hospital admission','ICU admission','Biphasic / recurrent symptoms']),
+  T('txd','Details: who treated, doses, response',{full:1,out:'Treatment details'})
+ ]};}
+var SEV3=['Mild (skin only)','Moderate (multi-system, not life-threatening)','Severe (anaphylaxis)'];
+var ADH3=['Good','Partial','Poor'],CTRL3=['Controlled','Partly controlled','Uncontrolled'];
 
 var CFG={
-ad:{key:'ad',name:'Atopic dermatitis',sections:[
- {id:'visit',title:'Visit and reason',items:[
+gen:{key:'gen',name:'General',sections:[
+ {id:'visit',title:'Visit',items:[
   C('vtype','Visit type',['New patient','Follow-up'],{single:1}),
   AGE,
   C('sex','Sex',['Male','Female'],{single:1}),
   C('who','History from',['Mother','Father','Both parents','Other caregiver','Patient']),
-  T('cc','Reason for visit / referral',{full:1,ph:'e.g. Referred for recurrent itchy rash since infancy'}),
-  C('interval','Since last visit',['Better','Same','Worse','Recent flare'],{single:1})
+  C('kc','Known case of',CNAMES,{excl:'ref'}),
+  C('ref','Referred to our clinic due to',CNAMES,{excl:'kc'}),
+  T('cc','Reason for visit / referral details',{full:1,out:'Reason for visit',ph:'e.g. Poor control on current treatment; referred by ED after a reaction to egg'})
+ ],hint:function(){return selConds().length?'':'Pick each condition under "Known case of" or "Referred to our clinic due to". Its questions then appear as a page at the top.';}},
+ {id:'bg',part:'bg',title:'Allergic and family background',items:[
+  C('famhx','Family history',FAMHX),
+  Y('env','Home environment',['Tobacco / shisha smoke','Bakhoor / incense / oud smoke','Pets at home','Carpets / heavy bedding / soft toys','Damp / mold','Dusty air-conditioning','Daycare / school exposure']),
+  Y('soc','Other',['Immunizations up to date','Consanguinity'],{st:1}),
+  Y('sevrf','Risk factors for severe reactions',['Prior anaphylaxis','Known mast cell disorder / raised tryptase','Beta-blocker or ACE-inhibitor use','Limited access to emergency care'],{show:function(){return isSel('food')||isSel('drug');}})
  ]},
+ {id:'exam',part:'exam',title:'General examination',items:[
+  T('growth','Weight / height (percentiles)',{out:'Weight and height'}),
+  T('vitals','Vital signs'),
+  T('genx','General findings',{full:1})
+ ]},
+ {id:'fu',part:'fu',title:'Follow-up',items:[
+  C('fu','Follow-up',['2 weeks','4-6 weeks','3-4 months','6 months'],{single:1}),
+  C('fuc','Return sooner if',['Symptoms worsen','Any reaction','Signs of infection']),
+  T('fux','Other arrangements',{full:1})
+ ]}
+]},
+
+ad:{key:'ad',name:'Atopic dermatitis',sections:[
  {id:'hpi',title:'Onset, course and burden',items:[
-  C('onset','Age at onset',['Under 6 months','6 months to 2 years','2 to 5 years','6 to 11 years','12 years or older'],{single:1}),
+  IV(),
+  C('onset','Age at onset',['Under 6 months','6 months to 2 years','2 to 5 years','6 to 11 years','12 years or older'],{single:1,say:'Onset at age {v}'}),
   C('course','Pattern',['Persistent','Relapsing-remitting','Seasonal flares','Currently in remission'],{single:1}),
-  T('flares','Flares: frequency / duration / last flare',{full:1}),
-  N('itch','Itch NRS (0-10)',{suf:'/10',band:nrsBand,show:showNRS}),
+  T('flares','Flares: frequency / duration / last flare',{full:1,out:'Flares'}),
+  N('itch','Itch NRS (0-10)',{suf:'/10',show:showNRS,say:'Itch NRS {v}'}),
   POEM,
-  Y('symp','Symptoms (past 2 weeks)',['Itch','Sleep disturbed by itch','Scratching / excoriations','Oozing / crusting','Bleeding','Skin pain or burning','Dry skin','Eye rubbing / itchy eyes','Missed school or daycare','Parental sleep disturbed'])
+  Y('symp','Symptoms (past 2 weeks)',['Itch','Sleep disturbed by itch','Scratching / excoriations','Oozing / crusting','Bleeding','Skin pain or burning','Dry skin','Eye rubbing / itchy eyes','Missed school or daycare','Parental sleep disturbed','Self-esteem / bullying concern','Parental stress'],{out:'Symptoms in the past 2 weeks'})
  ],hint:function(get){
   var a=ageM(get);
-  if(a===null) return 'Enter age: scores are shown only for the ages they are validated in.';
+  if(a===null) return 'Enter the age on the General page: scores are shown only for the ages they are validated in.';
   return a<96?'Itch NRS is hidden under 8 years (self-report is not validated); POEM is parent-reported.':'';
  }},
  {id:'trig',title:'Triggers',items:[
   Y('trig','Triggers',['Heat / sweating','Dry or cold air','Soaps / detergents','Wool / synthetic fabric','Fragrances / skin products','Saliva / drooling','Swimming / chlorine','Infections','Stress','Dust mite / bedding','Pollen / season','Animals','Foods (suspected)'])
  ]},
  {id:'rx',title:'Skin care and treatment',items:[
-  T('bath','Bathing: frequency / duration / water temperature / cleanser',{full:1}),
-  C('emol','Emollient use',['Daily and regular','Only when flaring','Rare or none'],{single:1}),
+  T('bath','Bathing: frequency / duration / water temperature / cleanser',{full:1,out:'Bathing'}),
+  C('emol','Emollient use',['Daily and regular','Only when flaring','Rare or none'],{single:1,say:'Emollient use {v}'}),
   T('emolx','Emollient type and amount'),
   C('tcs','Topical corticosteroid',['Not used','Low potency','Medium potency','High potency','Very high potency']),
-  T('tcsx','TCS: name / sites / frequency / last use'),
+  T('tcsx','TCS: name / sites / frequency / last use',{out:'Topical steroid details'}),
   C('topo','Other topical measures',['Topical calcineurin inhibitor','Crisaborole (PDE4)','Ruxolitinib cream (JAK)','Topical antibiotic','Bleach baths','Wet wraps']),
-  C('sys','Systemic or other therapy (current or past)',['Oral antihistamine','Oral corticosteroid','Cyclosporine','Methotrexate','Azathioprine / MMF','Dupilumab','Tralokinumab / lebrikizumab','Oral JAK inhibitor','Phototherapy','Antibiotic courses']),
-  T('sysx','Details: dates, response, courses in last 12 months',{full:1}),
-  C('adh','Adherence',['Good','Partial','Poor'],{single:1}),
+  C('sys','Systemic or other therapy (current or past)',['Oral antihistamine','Oral corticosteroid','Cyclosporine','Methotrexate','Azathioprine / MMF','Dupilumab','Tralokinumab / lebrikizumab','Oral JAK inhibitor','Phototherapy','Antibiotic courses'],{out:'Systemic or other therapy'}),
+  T('sysx','Details: dates, response, courses in last 12 months',{full:1,out:'Systemic therapy details'}),
+  C('adh','Adherence',ADH3,{single:1,say:'Adherence {v}'}),
   Y('barr','Barriers',['Steroid phobia / safety concerns','Cost or access','Time-consuming','Child refuses','Instructions unclear'])
  ]},
- {id:'atopy',title:'Atopic comorbidity and food allergy',items:[
-  Y('co','Comorbidities',['Asthma / recurrent wheeze','Allergic rhinitis','Allergic conjunctivitis','IgE-mediated food allergy','EoE symptoms (dysphagia, vomiting, feeding problems)','Urticaria / angioedema','Anaphylaxis history','Chronic rhinosinusitis']),
-  T('fa','Food reactions: food / reaction / time to onset / last reaction / epinephrine',{full:1}),
-  Y('diet','Diet and growth',['Foods avoided without testing','Early allergen introduction (peanut/egg) done','Growth or feeding concerns'])
+ {id:'diet',title:'Food and diet',items:[
+  T('fa','Food reactions: food / reaction / time to onset / last reaction / epinephrine',{full:1,out:'Food reactions'}),
+  Y('diet','Diet and growth',['Foods avoided without testing','Early allergen introduction (peanut/egg) done','Growth or feeding concerns'],{st:1})
  ]},
  {id:'inf',title:'Skin infections',items:[
   Y('inf','Infection history',['Recurrent impetigo / staph infections','Eczema herpeticum (painful punched-out vesicles)','Molluscum','Signs of infection this flare'])
@@ -437,63 +489,47 @@ ad:{key:'ad',name:'Atopic dermatitis',sections:[
  {id:'flags',title:'Red flags: other diagnosis or immune deficiency',items:[
   Y('flags','Red flags',['Onset under 3 months, severe and refractory','Failure to thrive','2 or more deep-seated infections or pneumonias','Recurrent otitis / sinusitis (4 or more per year)','Chronic diarrhea','Easy bruising / petechiae / low platelets','Sparse brittle hair or ichthyosis','Retained primary teeth, fractures, cold abscesses','Family history of immunodeficiency or early deaths','Poor response to optimized therapy'])
  ]},
- {id:'fam',title:'Family, home and school',items:[
-  C('famhx','Family history',FAMHX),
-  Y('env','Home environment',['Tobacco / shisha / bakhoor smoke','Pets at home','Carpets / heavy bedding','Very dry or humid home','Daycare / school exposure']),
-  Y('soc','Other',['Immunizations up to date','Consanguinity','Self-esteem / bullying concern','Parental stress'])
- ]},
- {id:'exam',title:'Examination',items:[
-  T('vitals','Weight / height (percentiles)'),
-  C('viga','vIGA-AD',['0 clear','1 almost clear','2 mild','3 moderate','4 severe'],{single:1}),
-  N('bsa','BSA involved',{suf:'%'}),
+ {id:'exam',part:'exam',title:'Examination',items:[
+  C('viga','vIGA-AD',['0 clear','1 almost clear','2 mild','3 moderate','4 severe'],{single:1,say:'vIGA-AD {v}'}),
+  N('bsa','BSA involved',{suf:'%',say:'BSA involved {v}'}),
   EASIIT,
   C('morph','Lesions',['Erythema','Papules','Excoriations','Lichenification','Xerosis','Oozing / crusting','Fissures','Edema','Hypopigmentation','Hyperpigmentation']),
   C('dist','Distribution',SITES),
   Y('feat','Atopic features',['Dennie-Morgan folds','Periorbital darkening','Hyperlinear palms','Keratosis pilaris','Pityriasis alba','Cheilitis','Allergic shiners / nasal crease']),
-  Y('comp','Complications',['Honey-crusted lesions (impetiginization)','Punched-out erosions / vesicles (eczema herpeticum)','Molluscum','Cellulitis / tender lymphadenopathy','Wheeze on auscultation']),
+  Y('comp','Complications',['Honey-crusted lesions (impetiginization)','Punched-out erosions / vesicles (eczema herpeticum)','Molluscum','Cellulitis / tender lymphadenopathy']),
   T('examx','Other findings',{full:1})
  ]},
- {id:'assess',title:'Assessment',items:[
+ {id:'assess',part:'assess',title:'Assessment',items:[
   C('sev','Severity',['Mild','Moderate','Severe'],{single:1}),
   C('ctrl','Current control',['Controlled','Partially controlled','Uncontrolled'],{single:1}),
   C('cmp','Complications / associations',['Secondary bacterial infection','Eczema herpeticum','Sleep disturbance','Psychosocial impact','Growth concern','Food allergy sensitization','None']),
-  T('assx','Assessment summary',{full:1,ph:'e.g. Moderate AD, partially controlled, adherence limited by steroid concerns'})
- ],hint:function(get){
-  var p=[scoreText(POEM,get),scoreText(EASIIT,get)].filter(Boolean);
-  return p.length?'Scores so far: '+p.join('; '):'';
- }},
- {id:'plan',title:'Plan',items:[
+  T('assx','Assessment summary',{full:1,area:1,out:'Summary',ph:'e.g. Moderate AD, partially controlled, adherence limited by steroid concerns'})
+ ]},
+ {id:'plan',part:'plan',title:'Plan',items:[
   C('p1','Skin care',['Liberal emollients at least 2x/day, soon after bathing','Short (5-10 min) lukewarm baths with soap-free cleanser','Trigger and irritant avoidance reviewed','Written eczema action plan given','Diluted bleach baths for recurrent infection'],{list:1}),
   C('p2','Anti-inflammatory',['Continue current topical regimen','Start or adjust topical corticosteroid','Proactive therapy 2x/week to recurrent sites','Topical calcineurin inhibitor for face, folds or maintenance','Topical crisaborole or ruxolitinib','Wet-wrap therapy for flare'],{list:1}),
   C('p3','Infection and itch',['Skin culture and antibiotic for secondary infection','Urgent antiviral assessment if eczema herpeticum suspected','Avoid sedating antihistamines for itch control','Itch and sleep strategies reviewed'],{list:1}),
   C('p4','Work-up and escalation',['Food allergy testing only if history suggests a reaction','No empiric food elimination','Early allergen introduction counseling','Consider systemic or biologic therapy','Phototherapy referral','Dermatology referral','Immunology work-up (CBC, IgE, immunoglobulins)','Psychology / sleep support'],{list:1}),
-  T('pmeds','Medication details: name / dose / sites / frequency / duration',{full:1,area:1}),
-  C('fu','Follow-up',['2 weeks','4-6 weeks','3 months','6 months','Sooner if infection or worsening'],{single:1})
+  T('pmeds','Medication details: name / dose / sites / frequency / duration',{full:1,area:1})
  ]}
 ]},
 
-asthma:{key:'asthma',name:'Bronchial asthma',sections:[
- {id:'visit',title:'Visit and reason',items:[
-  C('vtype','Visit type',['New patient','Follow-up'],{single:1}),
-  AGE,
-  C('sex','Sex',['Male','Female'],{single:1}),
-  C('who','History from',['Mother','Father','Both parents','Other caregiver','Patient']),
-  T('cc','Reason for visit / referral',{full:1,ph:'e.g. Recurrent cough and wheeze, poor control on current therapy'}),
-  T('dxinfo','Asthma diagnosis: age and how confirmed',{full:1}),
-  C('interval','Since last visit',['Better','Same','Worse','Recent exacerbation'],{single:1})
+asthma:{key:'asthma',name:'Asthma',sections:[
+ {id:'dx',title:'Diagnosis and course',items:[
+  IV(),
+  T('dxinfo','Asthma diagnosis: age and how confirmed',{full:1,out:'Asthma diagnosis'})
  ]},
  {id:'control',title:'Control over the past 4 weeks',items:[
-  Y('gina','Asthma symptom control, past 4 weeks (GINA)',GINA,{qa:1,lab:ginaLab,interp:ginaInterp}),
+  Y('gina','Asthma symptom control, past 4 weeks (GINA)',GINA,{qa:1,lab:ginaLab,out:'GINA symptom control'}),
   CACT,
   ACTQ,
-  N('saba','Reliever uses per week',{suf:' per week'}),
-  N('nights','Night symptoms per month',{suf:' per month'}),
+  N('saba','Reliever uses per week',{suf:' per week',say:'Reliever used {v}'}),
+  N('nights','Night symptoms per month',{suf:' per month',say:'Night symptoms {v}'}),
   N('missed','School days missed in last month',{suf:' days'})
  ],hint:function(get){
   var a=ageM(get);
-  if(a===null) return 'Enter age to show the matching control questionnaire (C-ACT 4-11 years, ACT 12 years and over).';
-  if(a<48) return 'No validated control questionnaire under 4 years; the GINA symptom questions apply.';
-  return a<144?'C-ACT shown (validated for ages 4-11).':'ACT shown (validated for ages 12 and over).';
+  if(a===null) return 'Enter the age on the General page to show the matching questionnaire in Full (C-ACT 4-11 years, ACT 12 years and over).';
+  return '';
  }},
  {id:'sx',title:'Symptoms and pattern',items:[
   Y('sx','Symptoms',['Cough','Wheeze','Shortness of breath','Chest tightness','Cough / wheeze with exercise','Cough / wheeze with laughing or crying','Symptoms between viral illnesses','Night cough','Stops activity earlier than peers']),
@@ -504,199 +540,318 @@ asthma:{key:'asthma',name:'Bronchial asthma',sections:[
   N('ed','ED visits',{suf:''}),
   N('adm','Hospital admissions',{suf:''}),
   Y('exr','History',['ICU admission or ventilation ever','Rapid-onset severe attacks']),
-  T('last','Last exacerbation: date / trigger / treatment',{full:1})
+  T('last','Last exacerbation: date / trigger / treatment',{full:1,out:'Last exacerbation'})
  ]},
  {id:'trig',title:'Triggers',items:[
   Y('trig','Triggers',['Viral infections','Exercise','Cold air','Pollen / season','Dust mite','Pets / animals','Mold / damp','Cockroach / pests','Tobacco / shisha smoke','Bakhoor / incense / oud smoke','Dust storms / air pollution','Strong odors / perfume / cleaning products','Emotion / laughing','Foods','Reflux','NSAIDs / aspirin'])
  ]},
  {id:'meds',title:'Current therapy and technique',items:[
-  C('step','Current treatment step (GINA)',['Step 1','Step 2','Step 3','Step 4','Step 5'],{single:1}),
+  C('step','Current treatment step (GINA)',['Step 1','Step 2','Step 3','Step 4','Step 5'],{single:1,say:'Currently on GINA {v}'}),
   C('ctrl','Controller',['Low-dose ICS','Medium-dose ICS','High-dose ICS','ICS-LABA','ICS-formoterol (MART)','Montelukast','LAMA','Biologic','Allergen immunotherapy','None']),
   C('rel','Reliever',['SABA','ICS-formoterol','Nebulized SABA']),
   C('dev','Device',['pMDI + spacer','pMDI + spacer + mask','Dry powder inhaler','Nebulizer','Soft-mist inhaler']),
-  T('meds','Drug names, doses, frequency',{full:1}),
+  T('meds','Drug names, doses, frequency',{full:1,out:'Current medications'}),
   C('adh','Adherence',['Good','Misses 1-2 doses per week','Poor'],{single:1}),
-  Y('tech','Technique and plan',['Inhaler technique observed and correct','Technique taught / corrected (teach-back)','Has written asthma action plan','Action plan understood','Refills collected on time']),
+  Y('tech','Technique and plan',['Inhaler technique observed and correct','Technique taught / corrected (teach-back)','Has written asthma action plan','Action plan understood','Refills collected on time'],{st:1}),
   Y('se','Side effects',['Oral thrush / hoarseness','Growth concern','Sleep / mood / behavior change (montelukast)','Tremor / palpitations (SABA)'])
  ]},
  {id:'cmb',title:'Comorbidities',items:[
-  Y('cmb','Comorbidities',['Allergic rhinitis','Chronic rhinosinusitis / adenoid symptoms','Atopic dermatitis','Food allergy','Reflux','Snoring / sleep apnea','Obesity','Anxiety / depression','Inspiratory noise with exercise (vocal cord dysfunction)'])
+  Y('cmb','Comorbidities',['Chronic rhinosinusitis / adenoid symptoms','Reflux','Snoring / sleep apnea','Obesity','Anxiety / depression','Inspiratory noise with exercise (vocal cord dysfunction)'])
  ]},
  {id:'flags',title:'Red flags: reconsider the diagnosis',items:[
   Y('flags','Red flags',['Symptoms since the neonatal period','Chronic wet cough over 4 weeks','Failure to thrive','Cough or choking with feeds / vomiting','Stridor, unilateral or monophonic wheeze','Abrupt onset (foreign body)','Digital clubbing','Recurrent pneumonia in the same area','Poor response to adequate controller','Nasal congestion / otitis since infancy (ciliary dyskinesia)','Recurrent sinopulmonary infections (immunodeficiency)','Family history of cystic fibrosis or immunodeficiency'])
  ]},
- {id:'fam',title:'Family, birth and home',items:[
-  C('famhx','Family history',FAMHX),
-  Y('birth','Birth and early life',['Prematurity','NICU / ventilation','Bronchiolitis / RSV admission','Maternal smoking in pregnancy','Breastfed']),
-  Y('env','Home',['Smoker in household','Pets','Carpets / soft toys','Damp / mold','Incense or indoor burning','Dusty air-conditioning']),
-  Y('soc','Prevention and access',['Influenza vaccine this season','Other immunizations up to date','Inhaler and action plan at school','Cost or access problems with medicines'])
+ {id:'early',title:'Early life and prevention',items:[
+  Y('birth','Birth and early life',['Prematurity','NICU / ventilation','Bronchiolitis / RSV admission','Maternal smoking in pregnancy','Breastfed'],{st:1}),
+  Y('soc','Prevention and access',['Influenza vaccine this season','Inhaler and action plan at school','Cost or access problems with medicines'],{st:1})
  ]},
- {id:'exam',title:'Examination and tests',items:[
-  T('growth','Weight / height (percentiles)'),
-  T('spiro','Spirometry: FEV1 % predicted / FEV1:FVC / bronchodilator response',{full:1}),
-  N('feno','FeNO',{suf:' ppb'}),
-  T('pef','Peak flow (L/min or % predicted)'),
+ {id:'exam',part:'exam',title:'Examination',items:[
+  T('spiro','Spirometry: FEV1 % predicted / FEV1:FVC / bronchodilator response',{full:1,out:'Spirometry'}),
+  N('feno','FeNO',{suf:' ppb',say:'FeNO {v}'}),
+  T('pef','Peak flow (L/min or % predicted)',{out:'Peak flow'}),
   C('chest','Chest',['Clear','Expiratory wheeze','Diffuse wheeze','Prolonged expiration','Crackles','Decreased air entry','Retractions / increased work of breathing','Hyperinflation']),
   Y('ent','ENT, skin and other',['Allergic shiners / nasal crease','Pale boggy turbinates','Nasal polyps','Pharyngeal cobblestoning','Eczema','Digital clubbing','Harrison groove']),
   T('examx','Other findings',{full:1})
  ]},
- {id:'assess',title:'Assessment',items:[
+ {id:'assess',part:'assess',title:'Assessment',items:[
   C('ctrl2','Current control',['Well controlled','Partly controlled','Uncontrolled'],{single:1}),
   C('sev','Severity',['Intermittent','Mild persistent','Moderate persistent','Severe persistent'],{single:1}),
   C('phen','Phenotype',['Allergic','Non-allergic','Exercise-induced bronchoconstriction','Preschool viral-induced wheeze']),
   Y('risk','Risk factors for exacerbation',['Poor adherence','Incorrect inhaler technique','Smoke exposure','Obesity','Uncontrolled allergic rhinitis','Low lung function','1 or more exacerbations in last 12 months']),
-  T('assx','Assessment summary',{full:1,ph:'e.g. Moderate persistent allergic asthma, partly controlled, technique and adherence issues'})
- ],hint:function(get){
-  var p=[],r=ginaCat(get);
-  if(r) p.push('GINA '+r.p+'/4 positive = '+r.cat);
-  var a=showCACT(get)?scoreText(CACT,get):null,b=showACT(get)?scoreText(ACTQ,get):null;
-  if(a) p.push(a);
-  if(b) p.push(b);
-  return p.length?'Suggested from entries: '+p.join('; '):'';
- }},
- {id:'plan',title:'Plan',items:[
-  C('p1','Treatment',['Continue current therapy','Step up','Step down after sustained control','Start controller','Switch device / add spacer','Start ICS-formoterol maintenance and reliever (age 6 and over)','Short oral steroid course given'],{list:1}),
+  T('assx','Assessment summary',{full:1,area:1,out:'Summary',ph:'e.g. Moderate persistent allergic asthma, partly controlled, technique and adherence issues'})
+ ]},
+ {id:'plan',part:'plan',title:'Plan',items:[
+  C('p1','Treatment',['Continue current asthma therapy','Step up asthma treatment','Step down asthma treatment after sustained control','Start asthma controller','Switch inhaler device / add spacer','Start ICS-formoterol maintenance and reliever (age 6 and over)','Short oral steroid course given'],{list:1}),
   T('pmeds','Medication details: name / dose / frequency / duration',{full:1,area:1}),
   C('p2','Education and prevention',['Inhaler technique taught (teach-back)','Written asthma action plan given or updated','Trigger avoidance and smoke-free home','Influenza vaccine advised','School plan and medication form completed','Emergency warning signs reviewed'],{list:1}),
-  C('p3','Investigations and referral',['Spirometry / FeNO','Skin prick or specific IgE to aeroallergens','Treat allergic rhinitis','Consider allergen immunotherapy','Biologic evaluation (severe asthma)','Pulmonology referral','Chest X-ray','Sweat chloride / ciliary work-up','Immunology work-up'],{list:1}),
-  C('fu','Follow-up',['2-4 weeks','1-3 months','3 months','6 months','Sooner if symptoms worsen'],{single:1})
+  C('p3','Investigations and referral',['Spirometry / FeNO','Skin prick or specific IgE to aeroallergens','Consider allergen immunotherapy','Biologic evaluation (severe asthma)','Pulmonology referral','Chest X-ray','Sweat chloride / ciliary work-up','Immunology work-up'],{list:1})
  ]}
 ]},
 
-food:{key:'food',name:'Food / medication allergy',sections:[
- {id:'visit',title:'Visit and referral',items:[
-  C('vtype','Visit type',['New patient','Follow-up'],{single:1}),
-  AGE,
-  C('sex','Sex',['Male','Female'],{single:1}),
-  C('who','History from',['Mother','Father','Both parents','Other caregiver','Patient']),
-  T('cc','Referral source and question',{full:1,ph:'e.g. Referred by ED after hives and vomiting after egg; asking for confirmation and safe introduction'})
- ]},
-
- /* ---- sections marked per:1 repeat for every food or medication the user adds ---- */
+food:{key:'food',name:'Food allergy',kind:'Food',sections:[
  {id:'exp',per:1,title:'Exposure and timing',items:[
-  C('foods','Food',['Cow milk','Egg','Peanut','Tree nuts','Sesame','Wheat','Soy','Fish','Shellfish','Fruit / vegetable','Legume (lentil, chickpea)','Other'],{single:1,show:isFood}),
-  C('drugs','Drug class',['Penicillin / amoxicillin','Other beta-lactam / cephalosporin','Macrolide','Sulfonamide','NSAID / aspirin','Paracetamol','Anticonvulsant','Contrast media','Anesthetic / muscle relaxant','Vaccine','Other'],{single:1,show:isDrug}),
-  T('culprit','Exact food or drug name',{full:1,ph:'e.g. cashew, amoxicillin-clavulanate'}),
-  T('when','Date / age at reaction'),
+  C('foods','Food',['Cow milk','Egg','Peanut','Tree nuts','Sesame','Wheat','Soy','Fish','Shellfish','Fruit / vegetable','Legume (lentil, chickpea)','Other'],{single:1}),
+  T('culprit','Exact food',{full:1,out:'Name',ph:'e.g. cashew, raw egg white'}),
+  T('when','Date / age at reaction',{out:'Date or age at reaction'}),
   N('nrx','Number of reactions',{suf:''}),
-  C('route','Route',['Ingested','Skin contact','Inhaled','Injected','Topical']),
-  C('form','Form of food',['Raw / fresh','Cooked','Baked in a cake or biscuit','Processed product'],{show:isFood}),
-  T('dosefood','Amount eaten',{full:1,show:isFood}),
-  T('dname','Dose, route and day of therapy when it happened',{full:1,show:isDrug}),
-  T('dind','Indication and illness at the time',{show:isDrug}),
-  T('dcon','Other drugs taken at the time',{show:isDrug}),
-  C('onset','Time from exposure to first symptoms',ONSET,{single:1}),
-  T('course','Course: progression, duration, how it resolved',{full:1}),
+  C('route','Route',['Ingested','Skin contact','Inhaled']),
+  C('form','Form of food',['Raw / fresh','Cooked','Baked in a cake or biscuit','Processed product']),
+  T('dosefood','Amount eaten',{full:1}),
+  C('onset','Time from exposure to first symptoms',ONSET,{single:1,out:'Onset after exposure'}),
+  T('course','Course: progression, duration, how it resolved',{full:1,out:'Course'}),
   C('repro','Reproducibility',['Single episode','Repeated, same pattern','Inconsistent'],{single:1}),
-  Y('prior','Exposure history',['Tolerated before the reaction','Tolerated since the reaction','Related foods or drugs of the same class tolerated']),
+  Y('prior','Exposure history',['Tolerated before the reaction','Tolerated since the reaction','Related foods tolerated'],{st:1}),
   Y('cof','Cofactors',['Exercise','NSAID use','Concurrent infection / fever','Menses','Fasting / stress','Alcohol (adolescent)'])
- ],calc:function(get){return onsetLines(get);}},
- {id:'sx',per:1,title:'Reaction symptoms',items:[
-  Y('skin','Skin and mucosal',['Hives (urticaria)','Angioedema (lips, face, eyes)','Generalized flushing','Itch only','Oral itch / tingling only','Eczema flare']),
-  Y('resp','Respiratory',['Wheeze','Stridor / hoarse voice / throat tightness','Shortness of breath','Cough','Hypoxia / cyanosis','Sneezing / rhinorrhea / eye symptoms']),
-  Y('cv','Cardiovascular and neurologic',['Hypotension / collapse','Syncope / dizziness','Pallor or floppiness (infant)','Tachycardia','Altered consciousness / sense of doom']),
-  Y('gi','Gastrointestinal',['Repetitive vomiting','Severe abdominal pain / cramps','Diarrhea','Single vomit only'])
- ],calc:function(get){return anaLines(get);}},
- {id:'tx',per:1,title:'Treatment and outcome',items:[
-  Y('tx','Treatment received',['Oral antihistamine','Epinephrine IM','Nebulized bronchodilator','Systemic corticosteroid','IV fluids','ED visit','Hospital admission','ICU admission','Biphasic / recurrent symptoms']),
-  T('txd','Details: who treated, doses, response',{full:1})
  ]},
- {id:'nonige',per:1,title:'Non-IgE features and severe-reaction flags',items:[
-  Y('nonige','Non-IgE food features',['Repetitive vomiting 1-4 h after food with lethargy or pallor (FPIES)','Delayed symptoms over 6 h','Blood or mucus in stool (FPIAP)','Dysphagia, food impaction or chronic reflux (EoE)','Oral itch only with raw fruit or vegetables (pollen-food syndrome)','Symptoms with skin contact only'],{show:isFood}),
-  Y('nonigd','Delayed or severe drug reaction features',['Blistering / mucosal erosions / skin pain','Fever, facial edema, lymphadenopathy or organ involvement (DRESS features)','Serum-sickness-like (joint pain, rash, fever 1-3 weeks later)','Delayed symptoms over 6 h','Benign delayed rash during a viral illness or antibiotic course'],{show:isDrug})
- ],calc:function(get){return cutLines(get);}},
- {id:'fdet',per:1,title:'Food details',show:isFood,items:[
-  Y('fdet','Early feeding and exposure',['Exclusive breastfeeding','Early allergen introduction (peanut / egg) done','Infant eczema before introduction','Baked milk or egg tolerated','Reaction at first known exposure','Reaction through breast milk or skin contact']),
-  T('frecent','Current avoidance and accidental exposures since',{full:1})
+ SX(),TX(),
+ {id:'nonige',per:1,title:'Non-IgE features',items:[
+  Y('nonige','Non-IgE features',[F_FPIES,'Delayed symptoms over 6 h',F_FPIAP,F_EOE,F_PFS,'Symptoms with skin contact only'])
  ]},
- {id:'ddet',per:1,title:'Drug details',show:isDrug,items:[
-  Y('penscr','Penicillin history: low-risk screen',[R1,R2,R3,R4],{qa:1,interp:penInterp,show:isPen}),
-  T('dtol','Same or related drugs tolerated since',{full:1}),
-  Y('dlab','Label status',['Allergy label recorded in chart','Avoids the class now','Alternative antibiotic needed'])
+ {id:'fdet',per:1,title:'Feeding and avoidance',items:[
+  Y('fdet','Early feeding and exposure',['Exclusive breastfeeding','Early allergen introduction (peanut / egg) done','Infant eczema before introduction','Baked milk or egg tolerated','Reaction at first known exposure','Reaction through breast milk or skin contact'],{st:1}),
+  T('frecent','Current avoidance and accidental exposures since',{full:1,out:'Avoidance and accidental exposures'})
  ]},
  {id:'tests',per:1,title:'Testing',items:[
-  N('sptmm','Skin prick wheal',{suf:' mm',band:function(v){return v>=3?'positive (3 mm or more over negative control)':'below 3 mm';}}),
-  N('sige','Specific IgE',{suf:' kUA/L',band:function(v){return v>=0.35?'sensitized (0.35 or above); not proof of clinical allergy':'below 0.35';}}),
+  N('sptmm','Skin prick wheal',{suf:' mm',say:'Skin prick wheal {v}'}),
+  N('sige','Specific IgE',{suf:' kUA/L',say:'Specific IgE {v}'}),
   C('ofc','Challenge status',['Not done','Planned, supervised','Done: tolerated','Done: reacted','Not needed (clear recent reaction with positive IgE)'],{single:1}),
-  T('spt','Skin test details: extracts, controls, intradermal',{full:1}),
-  T('comp','Component IgE / tryptase / other results',{full:1}),
-  T('testx','Test dates and interpretation',{full:1})
+  T('spt','Skin test details: extracts and controls',{full:1,out:'Skin test details'}),
+  T('comp','Component IgE / tryptase / other results',{full:1,out:'Other results'}),
+  T('testx','Test dates and comments',{full:1,out:'Test comments'})
  ]},
- {id:'imp',per:1,title:'Impression for this allergen',items:[
-  C('dxf','Impression',['IgE-mediated food allergy, likely','IgE-mediated food allergy, confirmed (reaction plus sensitization)','Sensitization without clinical allergy, likely tolerant','Non-IgE food allergy (FPIES / FPIAP / EoE), separate pathway','Pollen-food syndrome','Intolerance or non-allergic reaction'],{single:1,show:isFood}),
-  C('dxd','Impression',['Immediate drug hypersensitivity, likely','Non-immediate benign drug rash','Severe cutaneous adverse reaction, avoid','Drug allergy label unlikely, candidate for de-labeling','Intolerance or non-allergic reaction'],{single:1,show:isDrug}),
-  C('sev','Severity of reaction',['Mild (skin only)','Moderate (multi-system, not life-threatening)','Severe (anaphylaxis)'],{single:1})
+ {id:'imp',per:1,title:'Impression for this food',items:[
+  C('dxf','Impression',['IgE-mediated food allergy, likely','IgE-mediated food allergy, confirmed (reaction plus sensitization)','Sensitization without clinical allergy, likely tolerant','Non-IgE food allergy (FPIES / FPIAP / EoE), separate pathway','Pollen-food syndrome','Intolerance or non-allergic reaction'],{single:1,say:'{v}'}),
+  C('sev','Severity of reaction',SEV3,{single:1})
  ]},
-
- {id:'risk',title:'Atopic background and family',items:[
-  Y('co','Comorbidities and risk',['Asthma','Atopic dermatitis','Prior anaphylaxis','Allergic rhinitis','Eosinophilic esophagitis','Known mast cell disorder / raised tryptase','Beta-blocker or ACE-inhibitor use']),
-  C('famhx','Family history',FAMHX),
-  T('growth','Growth and diet: foods tolerated, feeding concerns',{full:1})
+ {id:'diet',title:'Diet and growth',items:[
+  T('growth','Growth and diet: foods tolerated, feeding concerns',{full:1,out:'Growth and diet'})
  ]},
- {id:'exam',title:'Examination',items:[
-  T('vitals','SpO2 / RR / HR / BP'),
-  T('growth2','Weight / height (percentiles)'),
-  Y('ex','Findings now',['Urticaria / angioedema','Eczema','Wheeze','Allergic rhinitis signs','Oropharyngeal edema']),
+ {id:'exam',part:'exam',title:'Examination',items:[
+  Y('ex','Findings now',['Urticaria / angioedema','Eczema','Wheeze','Oropharyngeal edema']),
   T('examx','Other findings',{full:1})
  ]},
- {id:'assess',title:'Overall assessment',items:[
-  T('assx','Assessment summary',{full:1,area:1,ph:'e.g. Likely IgE-mediated egg allergy with anaphylaxis; amoxicillin label low risk, candidate for de-labeling'}),
-  Y('rf','Risk factors for severe reactions',['Asthma','Prior anaphylaxis','Adolescent age','Delayed epinephrine','Accidental exposures likely','Peanut / tree nut / sesame allergy','Limited access to emergency care'])
- ],hint:function(){
-  var p=[];
-  S.alg.forEach(function(a){
-    var get=algScope(a).get,l=anaLines(get),c=cutLines(get);
-    if(l.length) p.push(algName(a)+': '+l[1]);
-    if(c.length) p.push(algName(a)+': '+c[0]);
-  });
-  return p.join(' | ');
- }},
- {id:'plan',title:'Plan',items:[
-  C('p1','Avoidance and safety',['Strict avoidance of the culprit (labels and cross-contact reviewed)','Allergy label updated in the chart','Medical alert bracelet advised','No re-exposure at home without instruction','Written anaphylaxis action plan given','School / daycare allergy plan completed'],{list:1}),
+ {id:'assess',part:'assess',title:'Assessment',items:[
+  T('assx','Assessment summary',{full:1,area:1,out:'Summary',ph:'e.g. Likely IgE-mediated egg allergy with anaphylaxis; baked egg tolerated'})
+ ]},
+ {id:'plan',part:'plan',title:'Plan',items:[
+  C('p1','Avoidance and safety',['Strict avoidance of the culprit food (labels and cross-contact reviewed)','Continue tolerated foods','No re-exposure at home without instruction','Written anaphylaxis action plan given','School / daycare allergy plan completed','Medical alert bracelet advised'],{list:1}),
   C('p2','Emergency medication',['Epinephrine auto-injector prescribed (weight-appropriate dose, 2 devices)','Auto-injector technique taught (teach-back)','Epinephrine IM first for anaphylaxis, then call emergency services','Antihistamine for mild skin symptoms only','Carry devices at all times and check expiry'],{list:1}),
-  C('p3','Diagnosis and de-labeling',['Skin prick test','Specific IgE / components','Baseline tryptase','Supervised oral food challenge planned','Baked milk / egg introduction if appropriate','Drug skin testing','Supervised drug provocation (direct oral challenge if low risk)','No testing or challenge: severe cutaneous reaction suspected','Repeat testing to monitor tolerance','Refer to tertiary center'],{list:1}),
-  C('p4','Nutrition and support',['Dietitian referral (elimination diet, growth)','Safe alternative drug identified','Continue tolerated foods','Atopic dermatitis / asthma control optimized','Cross-reactivity education'],{list:1}),
-  T('pmeds','Medication details: name / dose / device / duration',{full:1,area:1}),
-  C('fu','Follow-up',['1-2 weeks (results)','4-6 weeks','3 months','6 months','12 months for tolerance re-testing','Sooner if any reaction'],{single:1})
+  C('p3','Diagnosis and follow-up testing',['Skin prick test','Specific IgE / components','Baseline tryptase','Supervised oral food challenge planned','Baked milk / egg introduction if appropriate','Repeat testing to monitor tolerance','Refer to tertiary center'],{list:1}),
+  C('p4','Nutrition and support',['Dietitian referral (elimination diet, growth)','Cross-reactivity education','Atopic dermatitis / asthma control optimized'],{list:1}),
+  T('pmeds','Medication details: name / dose / device / duration',{full:1,area:1})
+ ]}
+]},
+
+drug:{key:'drug',name:'Drug allergy',kind:'Medication',sections:[
+ {id:'exp',per:1,title:'Exposure and timing',items:[
+  C('drugs','Drug class',['Penicillin / amoxicillin','Other beta-lactam / cephalosporin','Macrolide','Sulfonamide','NSAID / aspirin','Paracetamol','Anticonvulsant','Contrast media','Anesthetic / muscle relaxant','Vaccine','Other'],{single:1}),
+  T('culprit','Exact drug name',{full:1,out:'Name',ph:'e.g. amoxicillin-clavulanate'}),
+  T('when','Date / age at reaction',{out:'Date or age at reaction'}),
+  N('nrx','Number of reactions',{suf:''}),
+  C('route','Route',['Oral','Injected','Topical','Inhaled']),
+  T('dname','Dose, route and day of therapy when it happened',{full:1,out:'Dose and day of therapy'}),
+  T('dind','Indication and illness at the time',{out:'Indication'}),
+  T('dcon','Other drugs taken at the time',{out:'Other drugs at the time'}),
+  C('onset','Time from exposure to first symptoms',ONSET,{single:1,out:'Onset after exposure'}),
+  T('course','Course: progression, duration, how it resolved',{full:1,out:'Course'}),
+  C('repro','Reproducibility',['Single episode','Repeated, same pattern','Inconsistent'],{single:1}),
+  Y('prior','Exposure history',['Tolerated before the reaction','Tolerated since the reaction','Related drugs of the same class tolerated'],{st:1}),
+  Y('cof','Cofactors',['Concurrent infection / fever','Exercise','Other NSAID use'])
+ ]},
+ SX(),TX(),
+ {id:'nonige',per:1,title:'Delayed or severe reaction features',items:[
+  Y('nonigd','Delayed or severe features',[CUT[0],CUT[1],D_SSL,'Delayed symptoms over 6 h',D_BEN])
+ ]},
+ {id:'ddet',per:1,title:'Drug details',items:[
+  Y('penscr','Penicillin history: low-risk screen',[R1,R2,R3,R4],{qa:1,show:isPen,out:'Penicillin history'}),
+  T('dtol','Same or related drugs tolerated since',{full:1,out:'Tolerated since'}),
+  Y('dlab','Label status',['Allergy label recorded in chart','Avoids the class now','Alternative antibiotic needed'],{st:1})
+ ]},
+ {id:'tests',per:1,title:'Testing',items:[
+  C('ofc','Challenge status',['Not done','Planned, supervised','Done: tolerated','Done: reacted'],{single:1}),
+  T('spt','Skin test details: prick / intradermal, concentrations, results',{full:1,out:'Skin test details'}),
+  T('comp','Tryptase / other results',{full:1,out:'Other results'})
+ ]},
+ {id:'imp',per:1,title:'Impression for this drug',items:[
+  C('dxd','Impression',['Immediate drug hypersensitivity, likely','Non-immediate benign drug rash','Severe cutaneous adverse reaction, avoid','Drug allergy label unlikely, candidate for de-labeling','Intolerance or non-allergic reaction'],{single:1,say:'{v}'}),
+  C('sev','Severity of reaction',SEV3,{single:1})
+ ]},
+ {id:'exam',part:'exam',title:'Examination',items:[
+  T('examx','Findings now',{full:1,out:'Findings'})
+ ]},
+ {id:'assess',part:'assess',title:'Assessment',items:[
+  T('assx','Assessment summary',{full:1,area:1,out:'Summary',ph:'e.g. Amoxicillin label low risk; candidate for direct oral challenge'})
+ ]},
+ {id:'plan',part:'plan',title:'Plan',items:[
+  C('p1','Avoidance and safety',['Avoid the culprit drug and cross-reactive drugs','Safe alternative drug identified','Allergy label updated in the chart','Written information given to the family','Medical alert bracelet advised'],{list:1}),
+  C('p3','Testing and de-labeling',['Drug skin testing','Supervised drug provocation (direct oral challenge if low risk)','No testing or challenge: severe cutaneous reaction suspected','Baseline tryptase','Allergy label removed after negative challenge','Refer to tertiary center'],{list:1}),
+  T('pmeds','Medication details',{full:1,area:1})
+ ]}
+]},
+
+urt:{key:'urt',name:'Urticaria',sections:[
+ {id:'hx',title:'Course and pattern',items:[
+  IV(),
+  C('dur','Duration',['Under 6 weeks','6 weeks or more'],{single:1}),
+  T('onsetx','Onset and course',{full:1}),
+  C('freq','Frequency of wheals',['Daily or almost daily','Several times a week','Occasional'],{single:1,out:'Wheals'}),
+  C('last','How long each wheal lasts',['Under 1 hour','1-24 hours','Over 24 hours'],{single:1,out:'Individual wheals last'}),
+  Y('feat','Features',['Itchy wheals','Angioedema (lips, eyelids, face)','Angioedema without wheals','Sleep disturbed','Missed school or activities'])
+ ]},
+ {id:'trig',title:'Triggers',items:[
+  Y('trig','Triggers',['Infection / viral illness','Medications (NSAID, antibiotic)','Foods (consistent, within 2 h)','Insect sting','Stress']),
+  Y('ind','Inducible (physical) triggers',['Scratching / friction (dermographism)','Cold','Pressure (delayed)','Heat','Exercise / sweating (cholinergic)','Sunlight','Water','Vibration'],{out:'Physical triggers'})
+ ]},
+ {id:'score',title:'Activity and control scores',items:[
+  N('uas7','UAS7 (0-42)',{suf:'/42',say:'UAS7 {v}'}),
+  N('uct','UCT (0-16)',{suf:'/16',say:'UCT {v}'})
+ ]},
+ {id:'rx',title:'Treatment',items:[
+  C('ah','Second-generation antihistamine',['Not used','As needed','Standard dose daily','Updosed 2x','Updosed 3x','Updosed 4x'],{single:1}),
+  T('ahx','Drug and dose',{out:'Antihistamine'}),
+  C('other','Other treatment',['Oral corticosteroid courses','Omalizumab','First-generation (sedating) antihistamine','Montelukast','Cyclosporine']),
+  N('ocsn','Oral steroid courses in the last 12 months',{suf:''}),
+  C('resp','Response to treatment',['Controlled','Partial','No response'],{single:1})
+ ]},
+ {id:'flags',title:'Red flags',items:[
+  Y('flags','Red flags',['Wheals lasting over 24 h','Bruising or pigmentation left by wheals','Painful or burning rather than itchy','Fever, joint pain or malaise','Throat swelling or breathing difficulty with episodes','Angioedema with ACE-inhibitor use','Family history of angioedema','Weight loss / night sweats'])
+ ]},
+ {id:'inv',title:'Associated conditions and investigations',items:[
+  Y('assoc','Associated conditions',['Thyroid disease','Other autoimmune disease','Recent infection (viral, streptococcal, H. pylori, parasites)']),
+  C('labs','Investigations done',['CBC with differential','ESR / CRP','TSH / anti-TPO','Total IgE','Tryptase','C4 / C1 inhibitor']),
+  T('labx','Results',{full:1})
+ ]},
+ {id:'exam',part:'exam',title:'Examination',items:[
+  Y('ex','Skin',['Wheals','Dermographism','Angioedema','Bruising / residual pigmentation']),
+  T('examx','Other findings',{full:1})
+ ]},
+ {id:'assess',part:'assess',title:'Assessment',items:[
+  C('dx','Impression',['Acute urticaria','Chronic spontaneous urticaria','Chronic inducible urticaria','Urticaria with angioedema','Suspected urticarial vasculitis','Angioedema without wheals'],{say:'{v}'}),
+  C('ctrl','Current control',CTRL3,{single:1}),
+  T('assx','Assessment summary',{full:1,area:1,out:'Summary'})
+ ]},
+ {id:'plan',part:'plan',title:'Plan',items:[
+  C('p1','Treatment',['Daily second-generation oral antihistamine','Updose antihistamine up to 4x standard dose','Short oral corticosteroid course for severe flare only','Start or continue omalizumab','Consider cyclosporine'],{list:1}),
+  C('p2','Advice',['Avoid NSAIDs and identified triggers','No routine food elimination','Natural course explained and reassurance given','Symptom diary / weekly activity score at home','Emergency plan if throat swelling or breathing difficulty'],{list:1}),
+  C('p3','Work-up and referral',['CBC, ESR / CRP','TSH / anti-TPO','Provocation testing for inducible urticaria','C4 / C1 inhibitor','Skin biopsy / dermatology referral'],{list:1}),
+  T('pmeds','Medication details: name / dose / frequency / duration',{full:1,area:1})
+ ]}
+]},
+
+ar:{key:'ar',name:'Allergic rhinitis',sections:[
+ {id:'hx',title:'Symptoms and pattern',items:[
+  IV(),
+  Y('sx','Symptoms',['Nasal congestion','Rhinorrhea','Sneezing','Nasal itch','Itchy / watery eyes','Postnasal drip / throat clearing','Mouth breathing / snoring','Reduced smell']),
+  C('freq','Symptom frequency',['Under 4 days a week','4 or more days a week'],{single:1,out:'Frequency'}),
+  C('durw','Duration',['Under 4 consecutive weeks','4 or more consecutive weeks'],{single:1}),
+  C('season','Timing',['Perennial','Seasonal','Perennial with seasonal worsening'],{single:1}),
+  Y('imp','Impact',['Sleep disturbed','Daily activities, sport or leisure impaired','School or work impaired','Symptoms troublesome']),
+  N('vas','Symptom VAS (0-10)',{suf:'/10',say:'Symptom VAS {v}'})
+ ]},
+ {id:'trig',title:'Triggers',items:[
+  Y('trig','Triggers',['Dust / house dust mite','Pollen / season','Animals','Smoke / incense / bakhoor','Mold / damp','Cockroach','Strong odors / perfume','Cold air / weather change'])
+ ]},
+ {id:'rx',title:'Treatment',items:[
+  C('inc','Intranasal corticosteroid',['Not used','As needed','Daily'],{single:1}),
+  C('oth','Other treatment',['Oral antihistamine','Saline irrigation','Intranasal antihistamine','Montelukast','Decongestant (short course)','Allergen immunotherapy']),
+  T('rxx','Drug names and doses',{full:1,out:'Medications'}),
+  C('adh','Adherence',ADH3,{single:1,say:'Adherence {v}'}),
+  C('resp','Response to treatment',['Controlled','Partial','No response'],{single:1})
+ ]},
+ {id:'flags',title:'Red flags',items:[
+  Y('flags','Red flags',['Unilateral symptoms or obstruction','Recurrent or heavy epistaxis','Purulent discharge / facial pain','Nasal polyps in a child','Poor response to adequate treatment'])
+ ]},
+ {id:'tests',title:'Allergy testing',items:[
+  C('sens','Sensitization',['House dust mite','Grass pollen','Tree pollen','Weed pollen','Cat','Dog','Mold','Cockroach','Not tested','Negative']),
+  T('spt','Skin prick / specific IgE results',{full:1,out:'Test results'})
+ ]},
+ {id:'exam',part:'exam',title:'Examination',items:[
+  Y('ex','Nose and face',['Pale boggy turbinates','Turbinate hypertrophy','Allergic shiners','Clear discharge','Nasal crease / allergic salute','Mouth breathing / adenoid facies','Septal deviation','Nasal polyps']),
+  T('examx','Other findings',{full:1})
+ ]},
+ {id:'assess',part:'assess',title:'Assessment',items:[
+  C('pat','Pattern (ARIA)',['Intermittent','Persistent'],{single:1,out:'Pattern'}),
+  C('sev','Severity (ARIA)',['Mild','Moderate-severe'],{single:1,out:'Severity'}),
+  C('ctrl','Current control',CTRL3,{single:1}),
+  T('assx','Assessment summary',{full:1,area:1,out:'Summary'})
+ ]},
+ {id:'plan',part:'plan',title:'Plan',items:[
+  C('p1','Treatment',['Daily intranasal corticosteroid','Second-generation oral antihistamine','Intranasal antihistamine or combination spray','Saline irrigation','Step down rhinitis treatment after sustained control'],{list:1}),
+  C('p2','Education',['Nasal spray technique taught','Allergen avoidance measures reviewed','Smoke- and incense-free home'],{list:1}),
+  C('p3','Work-up and referral',['Skin prick or specific IgE to aeroallergens','Consider allergen immunotherapy','ENT referral','Assess for asthma'],{list:1}),
+  T('pmeds','Medication details: name / dose / frequency / duration',{full:1,area:1})
+ ]}
+]},
+
+ac:{key:'ac',name:'Allergic conjunctivitis',sections:[
+ {id:'hx',title:'Symptoms and pattern',items:[
+  IV(),
+  Y('sx','Symptoms',['Itching','Redness','Tearing','Eyelid swelling','Stringy / mucous discharge','Eye rubbing','Burning / foreign body sensation']),
+  C('season','Timing',['Seasonal','Perennial','Perennial with seasonal worsening'],{single:1}),
+  C('lat','Eyes involved',['Both eyes','One eye'],{single:1}),
+  Y('imp','Impact',['Sleep disturbed','School or reading affected'])
+ ]},
+ {id:'flags',title:'Red flags',items:[
+  Y('flags','Red flags',['Eye pain','Photophobia','Reduced or blurred vision','Purulent discharge','Contact lens wear','Known corneal involvement'])
+ ]},
+ {id:'trig',title:'Triggers',items:[
+  Y('trig','Triggers',['Pollen / season','Dust / house dust mite','Animals','Sun / heat / wind','Smoke / incense','Swimming / chlorine'])
+ ]},
+ {id:'rx',title:'Treatment',items:[
+  C('tx','Current treatment',['Cold compresses / lubricants','Topical antihistamine / mast cell stabilizer','Oral antihistamine','Topical corticosteroid drops','Topical cyclosporine / tacrolimus','Allergen immunotherapy']),
+  T('rxx','Drug names and doses',{full:1,out:'Medications'}),
+  C('resp','Response to treatment',['Controlled','Partial','No response'],{single:1})
+ ]},
+ {id:'exam',part:'exam',title:'Examination',items:[
+  Y('ex','Eyes',['Conjunctival injection','Papillae (tarsal)','Giant / cobblestone papillae','Chemosis','Limbal thickening / Trantas dots','Eyelid eczema / thickening','Mucous discharge','Corneal changes']),
+  T('examx','Other findings',{full:1})
+ ]},
+ {id:'assess',part:'assess',title:'Assessment',items:[
+  C('dx','Impression',['Seasonal allergic conjunctivitis','Perennial allergic conjunctivitis','Vernal keratoconjunctivitis, suspected','Atopic keratoconjunctivitis, suspected'],{single:1,say:'{v}'}),
+  C('ctrl','Current control',CTRL3,{single:1}),
+  T('assx','Assessment summary',{full:1,area:1,out:'Summary'})
+ ]},
+ {id:'plan',part:'plan',title:'Plan',items:[
+  C('p1','Treatment and advice',['Cold compresses and preservative-free lubricants','Dual-acting antihistamine / mast cell stabilizer eye drops','Second-generation oral antihistamine','Avoid eye rubbing','Allergen avoidance measures reviewed','No topical steroid without ophthalmology supervision'],{list:1}),
+  C('p2','Work-up and referral',['Ophthalmology referral','Urgent ophthalmology review','Skin prick or specific IgE to aeroallergens','Consider allergen immunotherapy'],{list:1}),
+  T('pmeds','Medication details: name / dose / frequency / duration',{full:1,area:1})
  ]}
 ]}
 };
 
-/* wording used in the progress note when it differs from the on-screen prompt */
-var OUT={
-ad:{cc:'Reason for visit',itch:'Itch NRS',flares:'Flares',bath:'Bathing',tcsx:'Topical steroid details',sys:'Systemic or other therapy',sysx:'Systemic therapy details',fa:'Food reactions',pmeds:'Medication details',symp:'Symptoms in the past 2 weeks',vitals:'Weight and height'},
-asthma:{cc:'Reason for visit',dxinfo:'Asthma diagnosis',onset:'Onset',last:'Last exacerbation',meds:'Current medications',spiro:'Spirometry',pef:'Peak flow',step:'Current treatment step',growth:'Weight and height',pmeds:'Medication details'},
-food:{cc:'Referral',onset:'Onset after exposure',penscr:'Penicillin low-risk screen',culprit:'Name',when:'Date or age at reaction',course:'Course',txd:'Treatment details',growth:'Growth and diet',growth2:'Weight and height',vitals:'Vital signs',spt:'Skin test details',comp:'Other results',testx:'Test interpretation',dname:'Dose, route, day of therapy',dind:'Indication',dtol:'Tolerated since',dcon:'Other drugs at the time',frecent:'Avoidance and accidental exposures',pmeds:'Medication details',nonige:'Non-IgE features',nonigd:'Delayed or severe features'}
-};
-Object.keys(OUT).forEach(function(k){
-  CFG[k].sections.forEach(function(sec){
-    sec.items.forEach(function(it){if(OUT[k][it.id]) it.out=OUT[k][it.id];});
-  });
-});
-
 /* ---- Brief mode: only these items are shown. 1 = whole item; a list = only these options (the rest sit behind "+ more") ---- */
 var BRIEF={
-ad:{vtype:1,agey:1,sex:1,who:1,cc:1,interval:1,
-  course:1,flares:1,itch:1,symp:['Itch','Sleep disturbed by itch','Oozing / crusting','Missed school or daycare'],
+gen:{vtype:1,agey:1,sex:1,who:1,kc:1,ref:1,cc:1,famhx:1,soc:['Immunizations up to date'],env:['Tobacco / shisha smoke','Bakhoor / incense / oud smoke','Pets at home'],sevrf:['Prior anaphylaxis'],fu:1,fuc:1},
+ad:{interval:1,course:1,flares:1,itch:1,symp:['Itch','Sleep disturbed by itch','Oozing / crusting','Missed school or daycare'],
   trig:['Heat / sweating','Dry or cold air','Soaps / detergents','Dust mite / bedding','Infections','Foods (suspected)'],
   emol:1,tcs:1,tcsx:1,topo:['Topical calcineurin inhibitor'],sys:['Oral antihistamine','Oral corticosteroid','Dupilumab'],adh:1,
-  co:['Asthma / recurrent wheeze','Allergic rhinitis','IgE-mediated food allergy','Anaphylaxis history'],
   inf:['Recurrent impetigo / staph infections','Signs of infection this flare'],
   viga:1,morph:1,dist:1,comp:['Honey-crusted lesions (impetiginization)','Punched-out erosions / vesicles (eczema herpeticum)'],
-  sev:1,ctrl:1,assx:1,p1:1,p2:1,p3:1,p4:1,pmeds:1,fu:1},
-asthma:{vtype:1,agey:1,sex:1,who:1,cc:1,interval:1,
-  gina:1,saba:1,ocs:1,ed:1,adm:1,last:1,
+  sev:1,ctrl:1,assx:1,p1:1,p2:1,p3:1,p4:1,pmeds:1},
+asthma:{interval:1,gina:1,saba:1,ocs:1,ed:1,adm:1,last:1,
   trig:['Viral infections','Exercise','Dust mite','Pollen / season','Tobacco / shisha smoke','Bakhoor / incense / oud smoke'],
   step:1,ctrl:1,rel:1,dev:1,meds:1,adh:1,tech:['Inhaler technique observed and correct','Has written asthma action plan'],
-  cmb:['Allergic rhinitis','Atopic dermatitis','Food allergy','Reflux','Snoring / sleep apnea'],
-  chest:1,spiro:1,ctrl2:1,sev:1,assx:1,p1:1,pmeds:1,p2:1,p3:1,fu:1},
-food:{vtype:1,agey:1,sex:1,cc:1,
-  foods:1,drugs:1,culprit:1,when:1,onset:1,prior:1,
-  skin:1,resp:1,cv:1,gi:1,
+  cmb:['Reflux','Snoring / sleep apnea','Obesity'],
+  chest:1,spiro:1,ctrl2:1,sev:1,assx:1,p1:1,pmeds:1,p2:1,p3:1},
+food:{foods:1,culprit:1,when:1,onset:1,prior:1,skin:1,resp:1,cv:1,gi:1,
   tx:['Oral antihistamine','Epinephrine IM','ED visit','Hospital admission'],
-  nonigd:['Blistering / mucosal erosions / skin pain','Fever, facial edema, lymphadenopathy or organ involvement (DRESS features)'],
-  penscr:1,sptmm:1,sige:1,ofc:1,dxf:1,dxd:1,sev:1,
-  co:['Asthma','Atopic dermatitis','Prior anaphylaxis'],assx:1,p1:1,p2:1,p3:1,pmeds:1,fu:1}
+  sptmm:1,sige:1,ofc:1,dxf:1,sev:1,assx:1,p1:1,p2:1,p3:1,pmeds:1},
+drug:{drugs:1,culprit:1,when:1,onset:1,prior:1,skin:1,resp:1,cv:1,gi:1,
+  tx:['Oral antihistamine','Epinephrine IM','ED visit','Hospital admission'],
+  nonigd:[CUT[0],CUT[1]],penscr:1,ofc:1,dxd:1,sev:1,assx:1,p1:1,p3:1,pmeds:1},
+urt:{interval:1,dur:1,freq:1,last:1,feat:['Itchy wheals','Angioedema (lips, eyelids, face)','Angioedema without wheals'],
+  trig:['Infection / viral illness','Medications (NSAID, antibiotic)','Foods (consistent, within 2 h)'],
+  ind:['Scratching / friction (dermographism)','Cold','Pressure (delayed)'],
+  ah:1,ahx:1,other:['Oral corticosteroid courses','Omalizumab'],resp:1,
+  flags:['Wheals lasting over 24 h','Bruising or pigmentation left by wheals','Fever, joint pain or malaise','Throat swelling or breathing difficulty with episodes'],
+  ex:1,dx:1,ctrl:1,assx:1,p1:1,p2:1,p3:1,pmeds:1},
+ar:{interval:1,sx:['Nasal congestion','Rhinorrhea','Sneezing','Nasal itch','Itchy / watery eyes'],freq:1,durw:1,imp:1,
+  trig:['Dust / house dust mite','Pollen / season','Animals','Smoke / incense / bakhoor'],
+  inc:1,oth:['Oral antihistamine','Saline irrigation'],adh:1,
+  ex:['Pale boggy turbinates','Turbinate hypertrophy','Allergic shiners'],pat:1,sev:1,ctrl:1,assx:1,p1:1,p2:1,p3:1,pmeds:1},
+ac:{interval:1,sx:['Itching','Redness','Tearing','Eyelid swelling'],season:1,
+  flags:['Eye pain','Photophobia','Reduced or blurred vision'],tx:1,
+  ex:['Conjunctival injection','Papillae (tarsal)','Giant / cobblestone papillae'],dx:1,ctrl:1,assx:1,p1:1,p2:1,pmeds:1}
 };
 Object.keys(BRIEF).forEach(function(k){
   var seen={};
@@ -718,59 +873,41 @@ Object.keys(BRIEF).forEach(function(k){
   Object.keys(BRIEF[k]).forEach(function(id){if(!seen[id]) console.warn('Brief item not found: '+k+'.'+id);});
 });
 
-/* how an item reads inside a sentence when "Label: value" is not natural */
-var SAY={
-ad:{itch:'Itch NRS {v}',bsa:'BSA involved {v}',viga:'vIGA-AD {v}',emol:'Emollient use {v}',adh:'Adherence {v}',onset:'Onset at age {v}'},
-asthma:{saba:'Reliever used {v}',nights:'Night symptoms {v}',feno:'FeNO {v}',adh:'Adherence: {v}',step:'Currently on GINA {v}'},
-food:{sptmm:'Skin prick wheal {v}',sige:'Specific IgE {v}',dxf:'{v}',dxd:'{v}'}
-};
-/* yes/no lists whose options are statements, written as "statement (yes/no)" */
-var ST={ad:['diet','soc'],asthma:['tech','soc','birth'],food:['prior','fdet','dlab']};
-applyWording();
-function applyWording(){
-  Object.keys(CFG).forEach(function(k){
-    CFG[k].sections.forEach(function(sec){
-      sec.items.forEach(function(it){
-        if(SAY[k][it.id]) it.say=SAY[k][it.id];
-        if(ST[k].indexOf(it.id)>-1) it.st=1;
-      });
-    });
-  });
-}
-
-var ORDER=['ad','asthma','food'];
 var MODE_KEY='clinicNoteMode';
-var S={tab:'ad',mode:'brief',shared:{agey:'',agem:''},v:{ad:{},asthma:{},food:{}},skip:{ad:{},asthma:{},food:{}},
-       alg:[],cur:0,uid:0,open:{},more:{}};
+var S;
+function freshState(mode){
+  var s={page:'gen',mode:mode||'brief',shared:{agey:'',agem:''},v:{gen:{}},skip:{gen:{}},alg:{food:[],drug:[]},cur:{food:0,drug:0},uid:0,open:{'sec-gen-visit':1},more:{}};
+  CONDS.forEach(function(c){s.v[c.k]={};s.skip[c.k]={};});
+  return s;
+}
+S=freshState();
 try{var sm=localStorage.getItem(MODE_KEY);if(sm==='full'||sm==='brief') S.mode=sm;}catch(e){}
-function defaultOpen(){S.open={};ORDER.forEach(function(k){S.open['sec-'+k+'-visit']=1;});}
-defaultOpen();
 var UPD=[],POST=[];
 var NOTE=null,EDITED=false;
 
-/* a scope is where a section reads and writes: a condition tab, or one allergen inside the food tab */
-function mkGet(v,extra){
+/* a scope is where a section reads and writes: the general page, a condition, or one allergen inside food / drug allergy */
+function mkGet(v){
   return function(id){
     if(id==='agey'||id==='agem') return S.shared[id];
-    if(extra&&Object.prototype.hasOwnProperty.call(extra,id)) return extra[id];
     return v[id];
   };
 }
 function tabScope(k){return {k:k,p:k,v:S.v[k],skip:S.skip[k],get:mkGet(S.v[k])};}
-function algScope(a){return {k:'food',p:'food-a'+a.uid,v:a.v,skip:a.skip,get:mkGet(a.v,{kind:a.kind}),alg:a};}
-function algName(a){
-  var c=(a.v.culprit||'').trim(),ch=((a.kind==='Food'?a.v.foods:a.v.drugs)||[])[0];
+function algScope(a,k){return {k:k,p:k+'-a'+a.uid,v:a.v,skip:a.skip,get:mkGet(a.v),alg:a};}
+function algName(a,k){
+  var c=(a.v.culprit||'').trim(),ch=((k==='food'?a.v.foods:a.v.drugs)||[])[0];
   if(ch==='Other') ch='';
-  return c||ch||(a.kind+' '+(S.alg.indexOf(a)+1));
+  return c||ch||(CFG[k].kind+' '+(S.alg[k].indexOf(a)+1));
 }
-function g(k){return tabScope(k).get;}
+function coGone(it,o){return !!it.co&&!!OPT_COND[o]&&isSel(OPT_COND[o]);}
+function pageList(){return ['gen'].concat(selConds().map(function(c){return c.k;})).concat(['plan']);}
 
 var NOTE_TITLE='Allergy/Immunology Clinic Note';
 
 /* ---- the note is built once as a small model, then written out twice:
         as plain text (what gets pasted into the hospital system) and as HTML (preview / rich paste).
         It is written as short sentences under plain headings, the way a typed clinic note reads. ---- */
-var HEAD={vtype:1,agey:1,sex:1,who:1};   /* these go into the opening sentence */
+var HEAD={vtype:1,agey:1,sex:1,who:1,kc:1,ref:1};   /* these go into the opening sentence */
 var KEEPCAP=/^(Dennie|Harrison)/;
 function lc(x){
   x=String(x);
@@ -821,7 +958,8 @@ function itemEntries(it,get,sec){
       if(ip) q.push(strEntry(ip));
       return q;
     }
-    var p=it.list.filter(function(x){return v[x]===1;}).map(lc),n=it.list.filter(function(x){return v[x]===-1;}).map(lc);
+    var live=it.list.filter(function(x){return !coGone(it,x);});
+    var p=live.filter(function(x){return v[x]===1;}).map(lc),n=live.filter(function(x){return v[x]===-1;}).map(lc);
     if(!p.length&&!n.length) return null;
     var no=n.length?'no '+listJoin(n,'or'):'';
     return [sn(lead(lab,sec)+(p.length?listJoin(p,'and')+(no?'; '+no:''):no))];
@@ -838,15 +976,171 @@ function itemEntries(it,get,sec){
   return [sn(sayIt(it,lab,val.replace(/\s*\n+\s*/g,'; ')))];
 }
 
+/* ---- Suggested assessment: rules that read the answers and propose statements.
+        Nothing here enters the note unless the user taps Add. ---- */
+function lcl(a){return a.map(lc).join(', ');}
+function algSug(k,a){
+  var g=algScope(a,k).get,nm=algName(a,k),o=[],p='a'+a.uid+'-';
+  function add(id,text,why,warn){o.push({id:p+id,text:nm+': '+text,why:why,warn:!!warn});}
+  var on=one(g,'onset'),ix=ONSET.indexOf(on);
+  if(on){
+    if(ix<=3) add('time','onset within 2 h of exposure, consistent with an immediate (IgE-mediated) pattern','Onset '+lc(on));
+    else if(ix===4) add('time',k==='food'?'onset 2-6 h after exposure, later than typical IgE-mediated food reactions (consider FPIES if repetitive vomiting)':'onset 2-6 h after exposure; immediate drug reactions can occur up to 6 h','Onset '+lc(on));
+    else add('time','onset more than 6 h after exposure, a delayed (non-IgE) mechanism is more likely','Onset '+lc(on));
+  }
+  var s=anyPos(g,'skin',SK),r=anyPos(g,'resp',RS),c=anyPos(g,'cv',CV),gi=anyPos(g,'gi',GI),inv=[];
+  if(s) inv.push('skin/mucosal');if(r) inv.push('respiratory');if(c) inv.push('cardiovascular');if(gi) inv.push('gastrointestinal');
+  if(inv.length){
+    var met=(s&&(r||c))||inv.length>=2||pos(g,'cv','Hypotension / collapse');
+    add('ana',met?'reaction meets clinical criteria for anaphylaxis (NIAID/FAAN), with '+inv.join(', ')+' involvement'
+                 :'reaction does not meet anaphylaxis criteria on the entered findings ('+inv.join(', ')+' involvement only)','Systems involved: '+inv.join(', '));
+    if(met&&neg(g,'tx','Epinephrine IM')) add('epi','anaphylaxis was not treated with epinephrine; reinforce the emergency action plan','Anaphylaxis criteria met, epinephrine marked No');
+  }
+  var since=pos(g,'prior','Tolerated since the reaction');
+  if(k==='food'){
+    var sp=num(g,'sptmm'),ig=num(g,'sige'),sens=(sp!==null&&sp>=3)||(ig!==null&&ig>=0.35);
+    if(sp!==null) add('spt','skin prick wheal '+sp+' mm, '+(sp>=3?'positive (3 mm or more over the negative control)':'negative (below 3 mm)'),'Skin prick wheal entered');
+    if(ig!==null) add('sige','specific IgE '+ig+' kUA/L, '+(ig>=0.35?'sensitized (not by itself proof of clinical allergy)':'not sensitized (below 0.35)'),'Specific IgE entered');
+    if(since) add('tol',sens?'sensitized but currently tolerating the food, clinical allergy unlikely':'food tolerated since the reaction, allergy unlikely','Tolerated since the reaction');
+    else if(sens&&on&&ix<=3&&inv.length) add('ige','immediate reaction together with sensitization supports IgE-mediated allergy','Immediate onset, objective symptoms and positive test');
+    if(pos(g,'nonige',F_FPIES)) add('fpies','features suggest FPIES (non-IgE-mediated)','Repetitive delayed vomiting with lethargy or pallor');
+    if(pos(g,'nonige',F_FPIAP)) add('fpiap','features suggest food protein-induced allergic proctocolitis','Blood or mucus in stool');
+    if(pos(g,'nonige',F_EOE)) add('eoe','symptoms raise the possibility of eosinophilic esophagitis; consider gastroenterology assessment','Dysphagia, impaction or chronic reflux');
+    if(pos(g,'nonige',F_PFS)) add('pfs','pattern suggests pollen-food syndrome','Oral itch only with raw fruit or vegetables');
+  }else{
+    if(anyPos(g,'nonigd',CUT)) add('scar','features of a severe cutaneous adverse reaction (SJS/TEN/DRESS): avoid re-exposure, no skin test or challenge, urgent specialist review','Blistering, mucosal or DRESS features',1);
+    if(pos(g,'nonigd',D_SSL)) add('ssl','serum-sickness-like reaction; avoid the drug, no direct challenge','Joint pain, rash and fever 1-3 weeks later');
+    if(pos(g,'nonigd',D_BEN)) add('ben','benign delayed rash during a viral illness or antibiotic course; true drug allergy is unlikely','Benign delayed rash');
+    if(since) add('tol','drug tolerated since the reaction; the allergy label can be removed','Tolerated since the reaction');
+    if(isPen(g)){
+      var m=g('penscr')||{};
+      if(m[R2]===1||m[R3]===1||m[R4]===1) add('pen','penicillin history is not low risk; allergist-led testing before any challenge (no challenge if severe cutaneous features)','Low-risk screen: immediate, severe or serum-sickness features present');
+      else if(m[R1]===1&&m[R2]===-1&&m[R3]===-1&&m[R4]===-1) add('pen','low-risk penicillin history (benign rash only); candidate for a supervised direct oral amoxicillin challenge','Low-risk screen: benign rash only');
+    }
+  }
+  return o;
+}
+var SUG={
+ad:function(sc){
+  var g=sc.get,o=[],t;
+  function add(id,text,why,warn){o.push({id:id,text:text,why:why,warn:!!warn});}
+  t=scoreTot(POEM,g);if(t!==null) add('poem','POEM '+t+'/28, '+poemBand(t)+' eczema','POEM total');
+  var e=easiCalc(g);if(e.ans===4&&!e.miss) add('easi','EASI '+e.tot+'/72, '+easiBand(e.tot)+' disease','EASI total');
+  t=num(g,'itch');if(t!==null&&showNRS(g)) add('itch','Itch NRS '+t+'/10, '+nrsBand(t)+' itch','Itch NRS');
+  if(pos(g,'comp','Punched-out erosions / vesicles (eczema herpeticum)')) add('eh','Features of eczema herpeticum; needs urgent antiviral assessment','Punched-out erosions or vesicles on examination',1);
+  if(pos(g,'inf','Signs of infection this flare')||pos(g,'comp','Honey-crusted lesions (impetiginization)')) add('inf','Secondary bacterial infection of eczema','Signs of infection this flare / honey-crusted lesions');
+  if(pos(g,'inf','Recurrent impetigo / staph infections')) add('rinf','Recurrent skin infections; consider antiseptic measures such as dilute bleach baths','Recurrent impetigo / staph infections');
+  var fl=posList(g,'flags');if(fl.length) add('flags','Red flags present ('+lcl(fl)+'); consider an alternative diagnosis or immunodeficiency work-up','Red flags marked Yes',1);
+  var adh=one(g,'adh'),sp=pos(g,'barr','Steroid phobia / safety concerns');
+  if(adh==='Partial'||adh==='Poor'||sp) add('adh','Suboptimal adherence'+(sp?' with steroid safety concerns':'')+' is likely contributing to poor control',sp?'Steroid concerns reported':'Adherence '+lc(adh));
+  var em=one(g,'emol');if(em==='Only when flaring'||em==='Rare or none') add('emol','Emollient use is inadequate','Emollient use: '+lc(em));
+  if(pos(g,'symp','Sleep disturbed by itch')) add('sleep','Sleep disturbance due to itch','Sleep disturbed by itch');
+  if(pos(g,'diet','Foods avoided without testing')) add('diet','Foods are being avoided without testing; review the need for elimination','Foods avoided without testing');
+  if(pos(g,'diet','Growth or feeding concerns')) add('growth','Growth or feeding concern; assess nutrition','Growth or feeding concerns');
+  return o;
+},
+asthma:function(sc){
+  var g=sc.get,o=[],t;
+  function add(id,text,why,warn){o.push({id:id,text:text,why:why,warn:!!warn});}
+  var r=ginaCat(g);
+  if(r) add('gina','Asthma is '+r.cat+' by GINA symptom control ('+r.p+' of 4 criteria present'+(r.a<4?', '+r.a+' of 4 answered':'')+')','GINA symptom questions');
+  if(showCACT(g)){t=scoreTot(CACT,g);if(t!==null) add('cact','C-ACT '+t+'/27, '+cactBand(t),'C-ACT total');}
+  if(showACT(g)){t=scoreTot(ACTQ,g);if(t!==null) add('act','ACT '+t+'/25, '+actBand(t),'ACT total');}
+  var oc=num(g,'ocs'),ed=num(g,'ed'),ad=num(g,'adm'),ex=[];
+  if(oc) ex.push(oc+' oral steroid course'+(oc>1?'s':''));if(ed) ex.push(ed+' ED visit'+(ed>1?'s':''));if(ad) ex.push(ad+' admission'+(ad>1?'s':''));
+  if(ex.length) add('exac','Exacerbations in the last 12 months ('+ex.join(', ')+'); increased risk of future exacerbations','Exacerbation counts');
+  if(pos(g,'exr','ICU admission or ventilation ever')) add('icu','Previous ICU admission or ventilation; high-risk asthma','ICU admission or ventilation ever',1);
+  t=num(g,'saba');if(t!==null&&t>2) add('saba','Reliever needed '+t+' times per week, suggesting inadequate control','Reliever uses per week');
+  var adh=one(g,'adh'),bad=neg(g,'tech','Inhaler technique observed and correct');
+  if((adh&&adh!=='Good')||bad) add('adh','Review adherence and inhaler technique before stepping up treatment',[adh&&adh!=='Good'?'Adherence: '+lc(adh):'',bad?'Inhaler technique not correct':''].filter(Boolean).join('; '));
+  if(neg(g,'tech','Has written asthma action plan')) add('plan','No written asthma action plan','Action plan marked No');
+  var fl=posList(g,'flags');if(fl.length) add('flags','Red flags present ('+lcl(fl)+'); reconsider the diagnosis of asthma','Red flags marked Yes',1);
+  if(pos(genGet,'env','Tobacco / shisha smoke')||pos(genGet,'env','Bakhoor / incense / oud smoke')) add('smoke','Smoke or incense exposure at home is a modifiable trigger','Home environment');
+  t=num(g,'feno');
+  if(t!==null){
+    var a=ageM(g),child=a!==null&&a<144;
+    if(t>(child?35:50)) add('feno','FeNO '+t+' ppb, elevated; supports type 2 airway inflammation','FeNO above '+(child?35:50)+' ppb');
+    else if(t<(child?20:25)) add('feno','FeNO '+t+' ppb, low; eosinophilic airway inflammation less likely','FeNO below '+(child?20:25)+' ppb');
+  }
+  if(isSel('ar')) add('ar','Coexisting allergic rhinitis; treating it helps asthma control','Allergic rhinitis recorded');
+  return o;
+},
+food:function(){var o=[];S.alg.food.forEach(function(a){o=o.concat(algSug('food',a));});return o;},
+drug:function(){var o=[];S.alg.drug.forEach(function(a){o=o.concat(algSug('drug',a));});return o;},
+urt:function(sc){
+  var g=sc.get,o=[],t;
+  function add(id,text,why,warn){o.push({id:id,text:text,why:why,warn:!!warn});}
+  var d=one(g,'dur');
+  if(d==='6 weeks or more') add('dur','Duration of 6 weeks or more: chronic urticaria','Duration');
+  else if(d) add('dur','Duration under 6 weeks: acute urticaria','Duration');
+  var ind=posList(g,'ind');if(ind.length) add('ind','Inducible component: '+lcl(ind),'Physical triggers marked Yes');
+  t=num(g,'uas7');if(t!==null) add('uas7','UAS7 '+t+'/42, '+(t===0?'urticaria-free':t<=6?'well-controlled':t<=15?'mild':t<=27?'moderate':'severe')+' activity','UAS7');
+  t=num(g,'uct');if(t!==null) add('uct','UCT '+t+'/16, '+(t>=12?'well controlled':'poorly controlled'),'UCT (12 or more is well controlled)');
+  var vas=['Wheals lasting over 24 h','Bruising or pigmentation left by wheals','Painful or burning rather than itchy'].filter(function(x){return pos(g,'flags',x);});
+  if(one(g,'last')==='Over 24 hours'&&vas.indexOf('Wheals lasting over 24 h')<0) vas.unshift('Wheals lasting over 24 h');
+  if(vas.length) add('vasc','Atypical wheals ('+lcl(vas)+'); consider urticarial vasculitis and skin biopsy','Atypical wheal features',1);
+  if(pos(g,'flags','Fever, joint pain or malaise')) add('sys','Systemic symptoms with urticaria; consider autoinflammatory or systemic disease','Fever, joint pain or malaise',1);
+  var brady=[pos(g,'feat','Angioedema without wheals')?'angioedema without wheals':'',pos(g,'flags','Angioedema with ACE-inhibitor use')?'ACE-inhibitor use':'',pos(g,'flags','Family history of angioedema')?'family history of angioedema':''].filter(Boolean);
+  if(brady.length) add('brady','Evaluate for bradykinin-mediated angioedema (C4, C1 inhibitor)',cap(brady.join(', ')),1);
+  if(pos(g,'flags','Throat swelling or breathing difficulty with episodes')) add('airway','Airway symptoms with episodes; emergency plan needed','Throat swelling or breathing difficulty',1);
+  var ah=one(g,'ah'),rs=one(g,'resp'),unc=rs==='Partial'||rs==='No response';
+  if(unc&&(ah==='Standard dose daily'||ah==='Updosed 2x'||ah==='Updosed 3x')) add('up','Not controlled on current antihistamine dose; updosing up to 4x the standard dose is the next step',ah+', response '+lc(rs));
+  if(unc&&ah==='Updosed 4x') add('oma','Not controlled on 4x antihistamine; candidate for omalizumab','Updosed 4x, response '+lc(rs));
+  if(has(g,'other','First-generation (sedating) antihistamine')) add('sed','Sedating antihistamine in use; second-generation agents are preferred','Other treatment');
+  t=num(g,'ocsn');if(t!==null&&t>=2) add('ocs','Repeated oral corticosteroid courses ('+t+' in 12 months); avoid long-term or frequent use','Oral steroid courses');
+  return o;
+},
+ar:function(sc){
+  var g=sc.get,o=[],t;
+  function add(id,text,why,warn){o.push({id:id,text:text,why:why,warn:!!warn});}
+  var f=one(g,'freq'),d=one(g,'durw'),m=g('imp')||{},IMP=['Sleep disturbed','Daily activities, sport or leisure impaired','School or work impaired','Symptoms troublesome'];
+  var pat=(f&&d)?((f==='4 or more days a week'&&d==='4 or more consecutive weeks')?'Persistent':'Intermittent'):'';
+  var anyI=IMP.some(function(x){return m[x]===1;}),allNo=IMP.every(function(x){return m[x]===-1;});
+  var sev=anyI?'moderate-severe':allNo?'mild':'';
+  if(pat||sev) add('aria',(pat&&sev?pat+' '+sev+' allergic rhinitis':pat?pat+' allergic rhinitis':cap(sev)+' allergic rhinitis by impact')+' (ARIA)',[pat?'Frequency and duration':'',sev?'Impact items':''].filter(Boolean).join('; '));
+  t=num(g,'vas');if(t!==null&&t>=5) add('vas','Symptom VAS '+t+'/10, uncontrolled symptoms','VAS 5 or more');
+  var fl=posList(g,'flags');if(fl.length) add('flags','Red flags present ('+lcl(fl)+'); consider another or additional diagnosis and ENT assessment','Red flags marked Yes',1);
+  var adh=one(g,'adh'),rs=one(g,'resp');
+  if(adh==='Partial'||adh==='Poor') add('adh','Suboptimal adherence; review spray technique and regular use before changing treatment','Adherence '+lc(adh));
+  if(one(g,'inc')==='As needed'&&(rs==='Partial'||rs==='No response')) add('inc','Intranasal corticosteroid used only as needed; daily use is likely to improve control','Intranasal corticosteroid as needed, response '+lc(rs));
+  if(pos(g,'sx','Mouth breathing / snoring')) add('snore','Mouth breathing or snoring; assess for adenoid hypertrophy and sleep-disordered breathing','Mouth breathing / snoring');
+  if(!isSel('asthma')&&pat==='Persistent') add('asthma','Persistent rhinitis; screen for coexisting asthma','ARIA: persistent rhinitis');
+  return o;
+},
+ac:function(sc){
+  var g=sc.get,o=[];
+  function add(id,text,why,warn){o.push({id:id,text:text,why:why,warn:!!warn});}
+  var fl=posList(g,'flags').filter(function(x){return x!=='Contact lens wear';});
+  if(fl.length||pos(g,'ex','Corneal changes')) add('flags','Red flags present ('+lcl(fl.length?fl:['Corneal changes'])+'); needs urgent ophthalmology review','Red flags marked Yes',1);
+  if(pos(g,'ex','Giant / cobblestone papillae')||pos(g,'ex','Limbal thickening / Trantas dots')) add('vkc','Giant papillae or limbal changes suggest vernal keratoconjunctivitis','Examination findings');
+  if(pos(g,'ex','Eyelid eczema / thickening')) add('akc','Eyelid eczema with chronic symptoms; consider atopic keratoconjunctivitis','Eyelid eczema / thickening');
+  if(has(g,'tx','Topical corticosteroid drops')) add('ster','Topical corticosteroid drops in use; needs ophthalmology monitoring (intraocular pressure, cataract)','Current treatment');
+  if(one(g,'lat')==='One eye') add('uni','Unilateral symptoms are atypical for allergic conjunctivitis','One eye involved');
+  var se=one(g,'season');
+  if(se==='Seasonal') add('pat','Seasonal pattern, consistent with seasonal allergic conjunctivitis','Timing');
+  else if(se) add('pat','Perennial pattern, consistent with perennial allergic conjunctivitis','Timing');
+  return o;
+}
+};
+function sugList(k){return SUG[k]?SUG[k](tabScope(k)):[];}
+function sugState(sc){return sc.v._sug=sc.v._sug||{};}
+/* statements the user added, in rule order; ones no longer produced by the answers keep their saved wording */
+function sugAdded(k,sc){
+  var st=sugState(sc),cur=sugList(k),out=[],seen={};
+  cur.forEach(function(s){seen[s.id]=1;if(st[s.id]&&st[s.id].a){st[s.id].text=s.text;out.push({id:s.id,text:s.text,stale:false});}});
+  Object.keys(st).forEach(function(id){if(st[id].a&&!seen[id]) out.push({id:id,text:st[id].text,stale:true});});
+  return out;
+}
+
 function secEntries(sec,sc){
   if(sc.skip[sec.id]) return null;
   if(sec.show&&!sec.show(sc.get)) return null;
-  var en=[],plan=sec.id==='plan';
+  var en=[],plan=sec.part==='plan';
+  if(sec.part==='assess') sugAdded(sc.k,sc).forEach(function(s){en.push(sn(s.text));});
   sec.items.forEach(function(it){
-    if(sec.id==='visit'&&HEAD[it.id]) return;
+    if(sc.k==='gen'&&sec.id==='visit'&&HEAD[it.id]) return;
     var r=itemEntries(it,sc.get,sec);if(r) Array.prototype.push.apply(en,r);
   });
-  if(sec.calc) sec.calc(sc.get).forEach(function(l){en.push(strEntry(l));});
   var nt=(sc.v[sec.id+'_note']||'').trim();
   if(nt){
     if(plan) nt.split(/\n+/).forEach(function(l){if(l.trim()) en.push({k:'b',text:l.trim()});});
@@ -855,41 +1149,80 @@ function secEntries(sec,sc){
   return en.length?en:null;
 }
 function buildModel(){
-  var cfg=CFG[S.tab],sc=tabScope(S.tab),get=sc.get,m={title:NOTE_TITLE,open:[],sections:[]};
-  if(!sc.skip.visit){
-    var am=ageM(get),sex=(get('sex')||[])[0],vt=(get('vtype')||[])[0],who=get('who')||[],lead=[];
+  var gsc=tabScope('gen'),get=gsc.get,m={title:NOTE_TITLE,open:[],sections:[]},sel=selConds(),multi=sel.length>1,grouped=false;
+  function genSec(id){return CFG.gen.sections.filter(function(x){return x.id===id;})[0];}
+  if(!gsc.skip.visit){
+    var am=ageM(get),sex=one(get,'sex'),vt=one(get,'vtype'),who=get('who')||[],kc=get('kc')||[],ref=get('ref')||[],lead='';
     if(am!==null){
       var y=Math.floor(am/12);
-      lead.push(am%12===0&&y>0?y+'-year-old'+(sex?' '+sex.toLowerCase():''):ageText(am)+' old'+(sex?', '+sex.toLowerCase():''));
-    }else if(sex) lead.push(sex);
-    if(vt) lead.push(vt==='Follow-up'?'follow-up visit':'new patient');
-    if(lead.length) m.open.push(fin(cap(lead.join(', '))));
+      lead=am%12===0&&y>0?y+'-year-old'+(sex?' '+sex.toLowerCase():''):ageText(am)+' old'+(sex?', '+sex.toLowerCase():'');
+    }else if(sex) lead=sex;
+    var kcl=CNAMES.filter(function(n){return kc.indexOf(n)>-1;}).map(lc),rfl=CNAMES.filter(function(n){return ref.indexOf(n)>-1;}).map(lc);
+    if(kcl.length) lead+=(lead?', known':'Known')+' case of '+listJoin(kcl,'and');
+    if(lead) m.open.push(fin(cap(lead)));
+    if(rfl.length) m.open.push('Referred to our clinic due to '+listJoin(rfl,'and')+'.');
+    if(vt) m.open.push(vt==='Follow-up'?'Follow-up visit.':'New patient.');
     if(who.length) m.open.push('History from '+listJoin(who.map(lc),'and')+'.');
+    var ve=secEntries(genSec('visit'),gsc);
+    if(ve) ve.forEach(function(e){m.open.push(e.text);});
   }
-  var perDone=false,grouped=false;
-  cfg.sections.forEach(function(sec){
-    if(sec.per){
-      if(perDone) return;
-      perDone=true;
-      S.alg.forEach(function(a,i){
-        var asc=algScope(a),nm=algName(a);
-        cfg.sections.forEach(function(ps){
-          if(!ps.per) return;
-          var en=secEntries(ps,asc);
-          if(en){m.sections.push({title:ps.title,entries:en,group:(i+1)+'. '+nm,gsub:a.kind.toLowerCase(),pfx:nm+' ('+a.kind.toLowerCase()+')'});grouped=true;}
+  /* history, condition by condition */
+  sel.forEach(function(c){
+    var cfg=CFG[c.k],sc=tabScope(c.k),perDone=false;
+    cfg.sections.forEach(function(sec){
+      if((sec.part||'hx')!=='hx') return;
+      if(sec.per){
+        if(perDone) return;
+        perDone=true;
+        S.alg[c.k].forEach(function(a,i){
+          var asc=algScope(a,c.k),nm=algName(a,c.k),kind=cfg.kind.toLowerCase();
+          cfg.sections.forEach(function(ps){
+            if(!ps.per) return;
+            var en=secEntries(ps,asc);
+            if(en){m.sections.push({title:ps.title,entries:en,group:c.name+' '+(i+1)+': '+nm,pfx:nm+' ('+kind+')'});grouped=true;}
+          });
         });
-      });
-      return;
-    }
-    var en=secEntries(sec,sc);
-    if(!en) return;
-    if(sec.id==='visit'){en.forEach(function(e){m.open.push(e.text);});return;}   /* reason for visit joins the opening lines */
-    m.sections.push({title:sec.title,entries:en,group:grouped?'General':''});
+        return;
+      }
+      var en=secEntries(sec,sc);
+      if(!en) return;
+      m.sections.push({title:sec.title,entries:en,group:multi?c.name:'',pfx:multi?c.name:''});
+      if(multi) grouped=true;
+    });
   });
+  var rest=grouped?'Background, examination and plan':'';
+  function pushGen(id){var sec=genSec(id),en=secEntries(sec,gsc);if(en) m.sections.push({title:sec.title,entries:en,group:rest});}
+  function pushPart(part){
+    sel.forEach(function(c){
+      var sc=tabScope(c.k);
+      CFG[c.k].sections.forEach(function(sec){
+        if(sec.part!==part) return;
+        var en=secEntries(sec,sc);
+        if(en) m.sections.push({title:sec.title+(multi?' - '+c.name:''),entries:en,group:rest});
+      });
+    });
+  }
+  pushGen('bg');pushGen('exam');pushPart('exam');pushPart('assess');
+  /* one combined plan: every condition's items in a single list, repeats dropped, follow-up last */
+  var plan=[],seen={};
+  function bullet(t){var key=t.toLowerCase();if(!seen[key]){seen[key]=1;plan.push({k:'b',text:t});}}
+  sel.forEach(function(c){
+    var sc=tabScope(c.k);
+    CFG[c.k].sections.forEach(function(sec){
+      if(sec.part!=='plan') return;
+      var en=secEntries(sec,sc);
+      if(en) en.forEach(function(e){bullet(e.text);});
+    });
+  });
+  if(!gsc.skip.fu){
+    var fu=one(get,'fu'),fuc=(get('fuc')||[]).map(lc),fux=(get('fux')||'').trim(),fun=(gsc.v.fu_note||'').trim();
+    if(fu||fuc.length) bullet('Follow-up'+(fu?' in '+fu:'')+(fuc.length?(fu?', ':' ')+'sooner if '+listJoin(fuc,'or'):''));
+    [fux,fun].forEach(function(t){t.split(/\n+/).forEach(function(l){if(l.trim()) bullet(l.trim());});});
+  }
+  if(plan.length) m.sections.push({title:'Plan',entries:plan,group:rest});
   return m;
 }
 
-/* consecutive sentences become one paragraph, consecutive plan items one list */
 function blocks(entries){
   var out=[],cur=null;
   entries.forEach(function(e){
@@ -979,6 +1312,7 @@ function answered(sec,sc){
   var n=0;
   sec.items.forEach(function(it){if(!it.show||it.show(sc.get)) n+=count(it,sc);});
   if(noteVal(sec,sc)) n++;
+  if(sec.part==='assess'&&sc.v._sug) Object.keys(sc.v._sug).forEach(function(id){if(sc.v._sug[id].a) n++;});
   return n;
 }
 /* in Brief, long option lists show only the key options until "+ more" is tapped */
@@ -1033,7 +1367,10 @@ function renderItem0(sc,it){
       b.onclick=function(){
         var cur=sc.v[it.id]||[];
         if(cur.indexOf(o)>-1) sc.v[it.id]=cur.filter(function(x){return x!==o;});
-        else sc.v[it.id]=it.single?[o]:cur.concat([o]);
+        else{
+          sc.v[it.id]=it.single?[o]:cur.concat([o]);
+          if(it.excl) sc.v[it.excl]=(sc.v[it.excl]||[]).filter(function(x){return x!==o;});   /* a condition is either known or the reason for referral */
+        }
         refresh();
       };
       row.appendChild(b);btns.push(b);
@@ -1087,6 +1424,7 @@ function renderItem0(sc,it){
         e.row.classList.toggle('y',val===1);
         e.yes.classList.toggle('on',val===1);e.no.classList.toggle('on',val===-1);
         e.yes.setAttribute('aria-pressed',String(val===1));e.no.setAttribute('aria-pressed',String(val===-1));
+        if(coGone(it,e.o)){e.row.hidden=true;return;}   /* already documented as its own condition */
         e.row.hidden=optHidden(it,sc,e.o,val!==0);
         if(e.row.hidden) n++;else if(i>=nby) ext++;
       });
@@ -1192,154 +1530,23 @@ function renderItem0(sc,it){
   w.appendChild(f);return w;
 }
 
-/* ---- sections: closed by default, one open at a time ---- */
-function setOpen(card,on){
-  card.classList.toggle('closed',!on);
-  card.querySelector('.sec-t').setAttribute('aria-expanded',String(on));
-  if(on) S.open[card.id]=1;else delete S.open[card.id];
-}
-function shownCards(card){
-  var all=card.closest('.form').querySelectorAll('.sec'),out=[];
-  for(var i=0;i<all.length;i++) if(!all[i].hidden) out.push(all[i]);
-  return out;
-}
-function nextCard(card){
-  var c=shownCards(card),i=c.indexOf(card);
-  return i>-1&&i<c.length-1?c[i+1]:null;
-}
-function openCard(card,scroll){
-  shownCards(card).forEach(function(c){if(c!==card) setOpen(c,false);});
-  setOpen(card,true);
-  if(scroll!==false) requestAnimationFrame(function(){
-    card.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-  });
-}
-function renderSection(sc,sec){
-  var card=el('section','sec');card.id='sec-'+sc.p+'-'+sec.id;card.dataset.title=sec.title;
-  var open=!!S.open[card.id];
-  if(!open) card.classList.add('closed');
-  var head=el('div','sec-h'),tg=el('button','sec-t');tg.type='button';tg.setAttribute('aria-expanded',String(open));
-  var meta=el('span','sec-meta','');tg.append(el('span','sec-name',sec.title),meta);
-  tg.onclick=function(){
-    if(card.classList.contains('closed')) openCard(card);else setOpen(card,false);
-  };
-  var sk=el('label','skip'),cb=el('input');cb.type='checkbox';cb.id='skip-'+sc.p+'-'+sec.id;
-  cb.checked=!!sc.skip[sec.id];card.classList.toggle('skipped',cb.checked);
-  sk.title='Leave this section out of the note';
-  sk.append(cb,el('span',null,'Skip'));
-  cb.onchange=function(){sc.skip[sec.id]=cb.checked;card.classList.toggle('skipped',cb.checked);refresh();};
-  head.append(tg,sk);
-  var body=el('div','sec-b'),grid=el('div','grid');
-  sec.items.forEach(function(it){grid.appendChild(renderItem(sc,it));});
-  grid.appendChild(renderItem(sc,{t:'t',id:sec.id+'_note',label:'Notes',full:1,area:1,core:1,ph:'Free text for anything not listed'}));
-  var info=el('div','info');info.hidden=true;
-  var nx=el('button','next');nx.type='button';
-  nx.onclick=function(){var n=nextCard(card);if(n) openCard(n);};
-  body.append(grid,info,nx);card.append(head,body);
-  UPD.push(function(){
-    card.hidden=!secOn(sec,sc);
-    var n=answered(sec,sc);
-    meta.textContent=sc.skip[sec.id]?'Skipped, not in note':(n?n+' answered':'');
-    meta.className='sec-meta'+(n&&!sc.skip[sec.id]?' has':'');
-    var lines=[];
-    if(sec.hint){var h=sec.hint(sc.get);if(h) lines.push(h);}
-    if(sec.calc) Array.prototype.push.apply(lines,sec.calc(sc.get));
-    info.hidden=!lines.length;info.textContent='';
-    lines.forEach(function(l){
-      var d=el('div',/^WARNING/.test(l)?'warnline':null,l);info.appendChild(d);
+/* formatted copy for rich editors: same wording as the plain text, one paragraph per block so the blank lines survive pasting */
+function textToHTML(text){
+  return text.split(/\n{2,}/).map(function(blk,i){
+    var lines=blk.split('\n').map(function(l,j){
+      var h=esc(l);
+      return (i===0||(j===0&&/:$/.test(l)))?'<b>'+h+'</b>':h;
     });
-  });
-  POST.push(function(){
-    var n=nextCard(card);nx.hidden=!n;
-    if(n) nx.textContent='Next: '+n.dataset.title+' →';
-  });
-  return card;
+    return '<p style="margin:0 0 12px">'+lines.join('<br>')+'</p>';
+  }).join('');
 }
-
-/* ---- food tab: one block per suspected food or medication ---- */
-function addAlg(kind){
-  var a={uid:++S.uid,kind:kind,v:{},skip:{}};
-  S.alg.push(a);S.cur=S.alg.length-1;
-  Object.keys(S.open).forEach(function(id){if(id.indexOf('sec-food')===0) delete S.open[id];});
-  S.open['sec-food-a'+a.uid+'-exp']=1;
-  build();refresh();
-  var c=document.getElementById('sec-food-a'+a.uid+'-exp');
-  if(c) c.scrollIntoView({block:'start'});
-}
-function renderAllergens(cfg){
-  var box=el('div','algs'),hd=el('div','alg-h');
-  hd.append(el('span','alg-t','Allergens'),el('span','alg-s','Describe each food or medication on its own: reaction, tests and impression.'));
-  box.appendChild(hd);
-  var bar=el('div','alg-bar');
-  S.alg.forEach(function(a,i){
-    var b=el('button','alg-pill');b.type='button';b.setAttribute('aria-pressed',String(i===S.cur));
-    b.onclick=function(){if(S.cur!==i){S.cur=i;build();refresh();}};
-    bar.appendChild(b);
-    UPD.push(function(){b.textContent=(i+1)+'. '+algName(a);});
-  });
-  ['Food','Medication'].forEach(function(kind){
-    var b=el('button','alg-add','+ Add '+kind.toLowerCase());b.type='button';
-    b.onclick=function(){addAlg(kind);};bar.appendChild(b);
-  });
-  box.appendChild(bar);
-  if(!S.alg.length){
-    box.appendChild(el('div','alg-empty','Nothing added yet. Add the first suspected food or medication to start.'));
-    return box;
-  }
-  if(S.cur>=S.alg.length) S.cur=S.alg.length-1;
-  var a=S.alg[S.cur],sc=algScope(a),body=el('div','alg-body'),top=el('div','alg-top'),nm=el('b'),rm=el('button','mini','Remove');
-  rm.type='button';
-  var armedRm=null;
-  rm.onclick=function(){
-    if(!armedRm){
-      rm.textContent='Tap again to remove';rm.classList.add('warn');
-      armedRm=setTimeout(function(){armedRm=null;rm.textContent='Remove';rm.classList.remove('warn');},3000);
-      return;
-    }
-    clearTimeout(armedRm);
-    S.alg.splice(S.alg.indexOf(a),1);S.cur=Math.max(0,S.cur-1);
-    build();refresh();toast('Allergen removed');
-  };
-  top.append(nm,rm);body.appendChild(top);
-  UPD.push(function(){nm.textContent=(S.alg.indexOf(a)+1)+'. '+algName(a)+' ('+a.kind.toLowerCase()+')';});
-  cfg.sections.forEach(function(sec){if(sec.per) body.appendChild(renderSection(sc,sec));});
-  box.appendChild(body);
-  return box;
-}
-
-function build(){
-  UPD=[];POST=[];
-  var forms=$('#forms');forms.textContent='';
-  ORDER.forEach(function(key){
-    var cfg=CFG[key],sc=tabScope(key),wrap=el('div','form');wrap.id='form-'+key;wrap.hidden=(key!==S.tab);
-    var perDone=false;
-    cfg.sections.forEach(function(sec){
-      if(sec.per){
-        if(!perDone){perDone=true;wrap.appendChild(renderAllergens(cfg));}
-        return;
-      }
-      wrap.appendChild(renderSection(sc,sec));
-    });
-    forms.appendChild(wrap);
-  });
-}
-
-function refresh(){
-  UPD.forEach(function(f){f();});
-  POST.forEach(function(f){f();});
-  NOTE=buildModel();EDITED=false;
-  var box=$('#note');
-  box.innerHTML=noteHTML(NOTE);
-  box.dataset.empty=(NOTE.sections.length||NOTE.open.length)?'0':'1';
-}
-
 function toast(msg){
   var t=$('#toast');t.textContent=msg;t.hidden=false;
   clearTimeout(toast.id);toast.id=setTimeout(function(){t.hidden=true;},2200);
 }
 function copyNote(){
   var box=$('#note');
-  var text=EDITED?domText(box):noteText(NOTE),html=EDITED?box.innerHTML:noteHTML(NOTE);
+  var text=EDITED?domText(box):noteText(NOTE),html=textToHTML(text);
   function done(){toast('Note copied');}
   function fallback(){
     document.body.classList.add('sheet');
@@ -1363,13 +1570,222 @@ function copyNote(){
   }else plain();
 }
 
-function setTab(key){
-  S.tab=key;$('#app').dataset.tab=key;document.body.dataset.tab=key;
-  ORDER.forEach(function(k){
-    $('#form-'+k).hidden=(k!==key);
-    $('#tab-'+k).setAttribute('aria-selected',String(k===key));
+/* ---- sections: closed by default, one open at a time ---- */
+function setOpen(card,on){
+  card.classList.toggle('closed',!on);
+  card.querySelector('.sec-t').setAttribute('aria-expanded',String(on));
+  if(on) S.open[card.id]=1;else delete S.open[card.id];
+}
+function shownCards(form){
+  var all=form.querySelectorAll('.sec'),out=[];
+  for(var i=0;i<all.length;i++) if(!all[i].hidden) out.push(all[i]);
+  return out;
+}
+function nextCard(card){
+  var c=shownCards(card.closest('.form')),i=c.indexOf(card);
+  return i>-1&&i<c.length-1?c[i+1]:null;
+}
+function nextPage(k){var p=pageList(),i=p.indexOf(k);return i>-1&&i<p.length-1?p[i+1]:null;}
+function pageName(k){return k==='gen'?'General':k==='plan'?'Plan':CMAP[k].name;}
+function scrollToCard(card){
+  requestAnimationFrame(function(){
+    card.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
   });
-  refresh();window.scrollTo(0,0);measure();
+}
+function openCard(card,scroll){
+  shownCards(card.closest('.form')).forEach(function(c){if(c!==card) setOpen(c,false);});
+  setOpen(card,true);
+  if(scroll!==false) scrollToCard(card);
+}
+
+/* ---- Suggested assessment box ---- */
+function renderSug(sc){
+  var box=el('div','sug');
+  UPD.push(function(){
+    var st=sugState(sc),cur=sugList(sc.k),seen={};
+    box.textContent='';
+    var head=el('div','sug-h');head.append(el('b',null,'Suggested assessment'),el('span',null,'Based on what you entered. Nothing is added to the note unless you tap Add.'));
+    box.appendChild(head);
+    function row(id,text,why,state,warn){
+      var r=el('div','sug-r'+(state?' '+state:'')+(warn?' warn':'')),t=el('div','sug-t');
+      t.appendChild(el('div','sug-x',text));
+      if(why) t.appendChild(el('div','sug-w',why));
+      var act=el('div','sug-a');
+      function btn(label,cls,fn){var b=el('button',cls,label);b.type='button';b.onclick=function(){fn();refresh();};act.appendChild(b);}
+      if(state==='added'||state==='stale') btn('Remove','mini',function(){delete st[id];});
+      else if(state==='ignored') btn('Undo','mini',function(){delete st[id];});
+      else{
+        btn('Add','mini add',function(){st[id]={a:1,text:text};});
+        btn('Ignore','mini',function(){st[id]={x:1};});
+      }
+      r.append(t,act);box.appendChild(r);
+    }
+    cur.forEach(function(s){
+      seen[s.id]=1;
+      var e=st[s.id];
+      row(s.id,s.text,e&&e.a?'Added to the note':s.why,e?(e.a?'added':'ignored'):'',s.warn);
+    });
+    Object.keys(st).forEach(function(id){
+      if(seen[id]) return;
+      if(st[id].a) row(id,st[id].text,'In the note, but no longer supported by the current answers','stale');
+      else delete st[id];
+    });
+    if(box.children.length===1) box.appendChild(el('div','sug-e','No suggestions yet. They appear as the history, scores and examination are filled in.'));
+  });
+  return box;
+}
+
+function renderSection(sc,sec,title,page){
+  title=title||sec.title;page=page||sc.k;
+  var card=el('section','sec');card.id='sec-'+sc.p+'-'+sec.id;card.dataset.title=title;
+  var open=!!S.open[card.id];
+  if(!open) card.classList.add('closed');
+  var head=el('div','sec-h'),tg=el('button','sec-t');tg.type='button';tg.setAttribute('aria-expanded',String(open));
+  var meta=el('span','sec-meta','');tg.append(el('span','sec-name',title),meta);
+  tg.onclick=function(){
+    if(card.classList.contains('closed')) openCard(card);else setOpen(card,false);
+  };
+  var sk=el('label','skip'),cb=el('input');cb.type='checkbox';cb.id='skip-'+sc.p+'-'+sec.id;
+  cb.checked=!!sc.skip[sec.id];card.classList.toggle('skipped',cb.checked);
+  sk.title='Leave this section out of the note';
+  sk.append(cb,el('span',null,'Skip'));
+  cb.onchange=function(){sc.skip[sec.id]=cb.checked;card.classList.toggle('skipped',cb.checked);refresh();};
+  head.append(tg,sk);
+  var body=el('div','sec-b'),grid=el('div','grid');
+  if(sec.part==='assess'&&SUG[sc.k]) body.appendChild(renderSug(sc));
+  sec.items.forEach(function(it){grid.appendChild(renderItem(sc,it));});
+  grid.appendChild(renderItem(sc,{t:'t',id:sec.id+'_note',label:'Notes',full:1,area:1,core:1,ph:'Free text for anything not listed'}));
+  var info=el('div','info');info.hidden=true;
+  var nx=el('button','next');nx.type='button';
+  nx.onclick=function(){
+    var n=nextCard(card);
+    if(n){openCard(n);return;}
+    var p=nextPage(page);
+    if(p) setPage(p,true);
+  };
+  body.append(grid,info,nx);card.append(head,body);
+  UPD.push(function(){
+    card.hidden=!secOn(sec,sc)||(page==='plan'&&sc.k!=='gen'&&!isSel(sc.k));
+    var n=answered(sec,sc);
+    meta.textContent=sc.skip[sec.id]?'Skipped, not in note':(n?n+' answered':'');
+    meta.className='sec-meta'+(n&&!sc.skip[sec.id]?' has':'');
+    var h=sec.hint?sec.hint(sc.get):'';
+    info.hidden=!h;info.textContent=h||'';
+  });
+  POST.push(function(){
+    var n=nextCard(card),p=n?null:nextPage(page);
+    nx.hidden=!n&&!p;
+    if(n) nx.textContent='Next: '+n.dataset.title+' →';
+    else if(p) nx.textContent='Next: '+pageName(p)+' →';
+  });
+  return card;
+}
+
+/* ---- food / drug allergy: one block per suspected food or medication ---- */
+function addAlg(k){
+  var a={uid:++S.uid,v:{},skip:{}};
+  S.alg[k].push(a);S.cur[k]=S.alg[k].length-1;
+  Object.keys(S.open).forEach(function(id){if(id.indexOf('sec-'+k)===0) delete S.open[id];});
+  S.open['sec-'+k+'-a'+a.uid+'-exp']=1;
+  build();refresh();
+  var c=document.getElementById('sec-'+k+'-a'+a.uid+'-exp');
+  if(c) c.scrollIntoView({block:'start'});
+}
+function renderAllergens(cfg){
+  var k=cfg.key,word=cfg.kind.toLowerCase(),list=S.alg[k],box=el('div','algs'),hd=el('div','alg-h');
+  hd.append(el('span','alg-t',k==='food'?'Foods':'Medications'),el('span','alg-s','Describe each '+word+' on its own: reaction, tests and impression.'));
+  box.appendChild(hd);
+  var bar=el('div','alg-bar');
+  list.forEach(function(a,i){
+    var b=el('button','alg-pill');b.type='button';b.setAttribute('aria-pressed',String(i===S.cur[k]));
+    b.onclick=function(){if(S.cur[k]!==i){S.cur[k]=i;build();refresh();}};
+    bar.appendChild(b);
+    UPD.push(function(){b.textContent=(i+1)+'. '+algName(a,k);});
+  });
+  var ab=el('button','alg-add','+ Add '+word);ab.type='button';ab.onclick=function(){addAlg(k);};bar.appendChild(ab);
+  box.appendChild(bar);
+  if(!list.length){
+    box.appendChild(el('div','alg-empty','Nothing added yet. Add the first suspected '+word+' to start.'));
+    return box;
+  }
+  if(S.cur[k]>=list.length) S.cur[k]=list.length-1;
+  var a=list[S.cur[k]],sc=algScope(a,k),body=el('div','alg-body'),top=el('div','alg-top'),nm=el('b'),rm=el('button','mini','Remove');
+  rm.type='button';
+  var armedRm=null;
+  rm.onclick=function(){
+    if(!armedRm){
+      rm.textContent='Tap again to remove';rm.classList.add('warn');
+      armedRm=setTimeout(function(){armedRm=null;rm.textContent='Remove';rm.classList.remove('warn');},3000);
+      return;
+    }
+    clearTimeout(armedRm);
+    list.splice(list.indexOf(a),1);S.cur[k]=Math.max(0,S.cur[k]-1);
+    build();refresh();toast('Removed');
+  };
+  top.append(nm,rm);body.appendChild(top);
+  UPD.push(function(){nm.textContent=(list.indexOf(a)+1)+'. '+algName(a,k);});
+  cfg.sections.forEach(function(sec){if(sec.per) body.appendChild(renderSection(sc,sec));});
+  box.appendChild(body);
+  return box;
+}
+
+/* ---- pages: General, then one page per chosen condition ---- */
+function build(){
+  UPD=[];POST=[];
+  var forms=$('#forms'),tabs=$('#tabs');forms.textContent='';tabs.textContent='';
+  ['gen'].concat(CONDS.map(function(c){return c.k;})).concat(['plan']).forEach(function(key){
+    var cfg=CFG[key]||{sections:[]},sc=key==='plan'?null:tabScope(key),wrap=el('div','form');wrap.id='form-'+key;
+    var tb=el('button','tab',pageName(key));tb.type='button';tb.id='tab-'+key;tb.setAttribute('role','tab');
+    tb.onclick=function(){setPage(key);};
+    tabs.appendChild(tb);
+    if(key==='plan'){
+      /* one Plan page: a card per chosen condition, then follow-up */
+      var none=el('div','alg-empty','Choose the conditions on the General page; the plan options for each one appear here.');
+      wrap.appendChild(none);
+      UPD.push(function(){none.hidden=selConds().length>0;});
+      CONDS.forEach(function(c){
+        CFG[c.k].sections.forEach(function(sec){if(sec.part==='plan') wrap.appendChild(renderSection(tabScope(c.k),sec,c.name,'plan'));});
+      });
+      CFG.gen.sections.forEach(function(sec){if(sec.part==='fu') wrap.appendChild(renderSection(tabScope('gen'),sec,sec.title,'plan'));});
+    }
+    var perDone=false;
+    cfg.sections.forEach(function(sec){
+      if(sec.part==='plan'||sec.part==='fu') return;
+      if(sec.per){
+        if(!perDone){perDone=true;wrap.appendChild(renderAllergens(cfg));}
+        return;
+      }
+      wrap.appendChild(renderSection(sc,sec));
+    });
+    forms.appendChild(wrap);
+    UPD.push(function(){
+      tb.hidden=key!=='gen'&&key!=='plan'&&!isSel(key);
+      tb.setAttribute('aria-selected',String(S.page===key));
+      wrap.hidden=S.page!==key;
+    });
+  });
+}
+function paintPage(){
+  if(S.page!=='gen'&&S.page!=='plan'&&!isSel(S.page)) S.page='gen';
+  $('#app').dataset.tab=S.page;document.body.dataset.tab=S.page;
+}
+function refresh(){
+  paintPage();
+  UPD.forEach(function(f){f();});
+  POST.forEach(function(f){f();});
+  NOTE=buildModel();EDITED=false;
+  var box=$('#note');
+  box.innerHTML=noteHTML(NOTE);
+  box.dataset.empty=(NOTE.sections.length||NOTE.open.length)?'0':'1';
+}
+function setPage(key,openFirst){
+  S.page=key;
+  refresh();
+  var form=$('#form-'+key),cards=shownCards(form);
+  var anyOpen=cards.some(function(c){return !c.classList.contains('closed');});
+  if(cards.length&&(openFirst||!anyOpen)){openCard(cards[0],false);refresh();}
+  window.scrollTo(0,0);measure();
+  var tb=$('#tab-'+key);if(tb&&tb.scrollIntoView) tb.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 function setMode(m){
   S.mode=m;S.more={};
@@ -1379,9 +1795,7 @@ function setMode(m){
 function paintMode(){
   $('#mode-brief').setAttribute('aria-pressed',String(S.mode==='brief'));
   $('#mode-full').setAttribute('aria-pressed',String(S.mode==='full'));
-  $('#tip').textContent=S.mode==='brief'
-    ?'Brief: essential questions only. Tap a section to open it; blank items stay out of the note. Switch to Full for every question.'
-    :'Full: every question. Tap a section to open it; blank items stay out of the note. Switch to Brief for a faster visit.';
+  $('#tip').textContent=(S.mode==='brief'?'Brief: essential questions only.':'Full: every question.')+' Start on General and pick the conditions; each one becomes a page. Blank items stay out of the note.';
 }
 function measure(){
   var h=$('#hdr').offsetHeight;
@@ -1397,11 +1811,9 @@ $('#reset').onclick=function(){
     return;
   }
   clearTimeout(armed);armed=null;b.textContent='New patient';b.classList.remove('warn');
-  S.v={ad:{},asthma:{},food:{}};S.skip={ad:{},asthma:{},food:{}};S.shared={agey:'',agem:''};
-  S.alg=[];S.cur=0;S.more={};defaultOpen();
-  build();refresh();window.scrollTo(0,0);toast('Cleared. Ready for the next patient');
+  S=freshState(S.mode);
+  build();refresh();window.scrollTo(0,0);measure();toast('Cleared. Ready for the next patient');
 };
-ORDER.forEach(function(k){$('#tab-'+k).onclick=function(){setTab(k);};});
 $('#mode-brief').onclick=function(){setMode('brief');};$('#mode-full').onclick=function(){setMode('full');};
 $('#note').addEventListener('input',function(){EDITED=true;this.dataset.empty='0';});
 $('#copy1').onclick=copyNote;$('#copy2').onclick=copyNote;
@@ -1415,6 +1827,7 @@ paintMode();build();refresh();measure();
 window.addEventListener('resize',measure);
 if(window.ResizeObserver){new ResizeObserver(measure).observe($('#hdr'));}
 })();
+
 </script>
 </body>
 </html>
